@@ -1,0 +1,16 @@
+# Skills de terceros instaladas localmente (no forman parte del proyecto)
+.agents/
+skills-lock.json
+
+# Metadata de herramientas locales
+.atl/
+.claude/
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Dependencias (por si en el futuro se agregan)
+node_modules/

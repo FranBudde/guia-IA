@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan autodidacta de IA · De usuario a arquitecto</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div>
+        <p class="topbar__eyebrow">Plan autodidacta · Inteligencia Artificial</p>
+        <h1 class="topbar__title">De usar la IA a dirigirla (y construir con ella)</h1>
+      </div>
+      <div class="topbar__actions">
+        <button class="btn btn--ghost" id="printBtn" title="Imprimir / guardar como PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+          <span>PDF</span>
+        </button>
+        <button class="btn" id="resetBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reiniciar progreso</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="panel">
+        <div class="progress">
+          <div class="progress__ring">
+            <svg width="66" height="66" viewBox="0 0 66 66">
+              <circle class="progress__track" cx="33" cy="33" r="28"></circle>
+              <circle class="progress__fill" id="ring" cx="33" cy="33" r="28"
+                      stroke-dasharray="175.9" stroke-dashoffset="175.9"></circle>
+            </svg>
+            <span class="progress__pct" id="pct">0%</span>
+          </div>
+          <div class="progress__label">
+            <strong>Progreso</strong>
+            <span><span id="doneCount">0</span> de 16 módulos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <label class="field">
+          <span class="field__label">Buscar</span>
+          <input class="input" type="search" id="search" placeholder="prompt, MCP, RAG, agentes…" />
+        </label>
+        <label class="field">
+          <span class="field__label">Fase</span>
+          <select class="select" id="phaseFilter">
+            <option value="all">Todas las fases</option>
+            <option value="0">Fase 0 · Fundamentos</option>
+            <option value="1">Fase 1 · Prompting</option>
+            <option value="2">Fase 2 · Para devs</option>
+            <option value="3">Fase 3 · Construir con la API</option>
+            <option value="4">Fase 4 · Extender la IA</option>
+            <option value="5">Fase 5 · Criterio e integración</option>
+          </select>
+        </label>
+      </div>
+
+      <nav class="panel toc" id="toc">
+        <span class="toc__phase">Fase 0 · Fundamentos</span>
+        <a class="toc__link" href="#m1"><span class="toc__n">1</span><span class="toc__t">Cómo funciona un LLM</span></a>
+        <a class="toc__link" href="#m2"><span class="toc__n">2</span><span class="toc__t">Vocabulario y método</span></a>
+        <span class="toc__phase">Fase 1 · Prompting</span>
+        <a class="toc__link" href="#m3"><span class="toc__n">3</span><span class="toc__t">Anatomía de un prompt</span></a>
+        <a class="toc__link" href="#m4"><span class="toc__n">4</span><span class="toc__t">Técnicas avanzadas</span></a>
+        <a class="toc__link" href="#m5"><span class="toc__n">5</span><span class="toc__t">Verificar, no confiar</span></a>
+        <a class="toc__link" href="#m6"><span class="toc__n">6</span><span class="toc__t">Gestión del contexto</span></a>
+        <span class="toc__phase">Fase 2 · Para devs</span>
+        <a class="toc__link" href="#m7"><span class="toc__n">7</span><span class="toc__t">Herramientas del dev</span></a>
+        <a class="toc__link" href="#m8"><span class="toc__n">8</span><span class="toc__t">Dirigir IA en código</span></a>
+        <a class="toc__link" href="#m9"><span class="toc__n">9</span><span class="toc__t">Workflows y automatización</span></a>
+        <span class="toc__phase">Fase 3 · Construir con la API</span>
+        <a class="toc__link" href="#m10"><span class="toc__n">10</span><span class="toc__t">La API: mensajes y roles</span></a>
+        <a class="toc__link" href="#m11"><span class="toc__n">11</span><span class="toc__t">Tool use</span></a>
+        <a class="toc__link" href="#m12"><span class="toc__n">12</span><span class="toc__t">RAG: tus datos</span></a>
+        <span class="toc__phase">Fase 4 · Extender la IA</span>
+        <a class="toc__link" href="#m13"><span class="toc__n">13</span><span class="toc__t">Crear un MCP</span></a>
+        <a class="toc__link" href="#m14"><span class="toc__n">14</span><span class="toc__t">Crear skills</span></a>
+        <a class="toc__link" href="#m15"><span class="toc__n">15</span><span class="toc__t">Crear agentes</span></a>
+        <span class="toc__phase">Fase 5 · Criterio</span>
+        <a class="toc__link" href="#m16"><span class="toc__n">16</span><span class="toc__t">Costos, ética y cierre</span></a>
+      </nav>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+
+      <!-- HERO -->
+      <section class="hero reveal-up">
+        <div class="hero__top">
+          <div class="hero__text">
+            <p class="hero__eyebrow">Ruta principal</p>
+            <h2 class="hero__title">De pedirle cosas al chat a dirigir la IA como un profesional</h2>
+            <p class="hero__lead">
+              Este plan está pensado para alguien que ya usa la IA pero siente que no le
+              saca el jugo — que <strong>solo pide lo que quiere y espera a ver qué sale</strong>.
+              Vamos a cambiar eso. Empezamos por entender qué es realmente un modelo,
+              seguimos por cómo comunicarte con él y verificarlo, y terminamos
+              <strong>construyendo</strong>: apps con LLM, tu propio MCP, tus skills y tus agentes.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="stat__n">16</div><div class="stat__l">módulos</div></div>
+            <div class="stat"><div class="stat__n">4–6</div><div class="stat__l">meses</div></div>
+            <div class="stat"><div class="stat__n">6–10</div><div class="stat__l">h/semana</div></div>
+          </div>
+        </div>
+
+        <div class="cats">
+          <div class="cat" style="--accent:var(--c-teal)"><span>Fase 0</span>Fundamentos y mentalidad</div>
+          <div class="cat" style="--accent:var(--c-blue)"><span>Fase 1</span>Prompting y criterio</div>
+          <div class="cat" style="--accent:var(--c-red)"><span>Fase 2</span>IA para devs</div>
+          <div class="cat" style="--accent:var(--c-amber)"><span>Fase 3</span>Construir con la API</div>
+          <div class="cat" style="--accent:var(--c-violet)"><span>Fase 4</span>MCP · Skills · Agentes</div>
+          <div class="cat" style="--accent:var(--c-green)"><span>Fase 5</span>Costos y criterio</div>
+        </div>
+
+        <div class="legend">
+          <h3>Cómo leer esta guía · dos niveles</h3>
+          <p>
+            Este plan sirve tanto si <strong>nunca programaste</strong> como si sos <strong>desarrollador/a</strong>.
+            Para lograrlo, cada tema se explica primero en lenguaje simple, con ejemplos de la vida real, y después
+            —cuando hace falta— se profundiza con código. Vos elegís hasta dónde entrar.
+          </p>
+          <div class="legend__tracks">
+            <div class="track track--all">
+              <span class="track__tag">● Para todos</span>
+              <p>La idea explicada en palabras simples, con analogías y ejemplos concretos. No necesitás saber programar para seguirla.</p>
+            </div>
+            <div class="track track--dev">
+              <span class="track__tag">◆ Para quien programa</span>
+              <p>La capa técnica con código real y detalles de implementación. Si no programás, podés saltearla sin perder el hilo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <div id="phases">
+
+      <!-- ================= FASE 0 ================= -->
+      <section class="phase reveal-up" id="fase0" style="--accent:var(--c-teal)">
+        <p class="phase__eyebrow">Fase 0</p>
+        <h3 class="phase__title">Fundamentos y mentalidad</h3>
+        <p class="phase__desc">
+          Antes de tocar una sola técnica: entendé qué es la herramienta que tenés en la mano.
+          El 90% de los errores al usar IA nacen de no saber cómo funciona por dentro.
+        </p>
+
+        <div class="modules">
+
+          <!-- M1 -->
+          <article class="module" id="m1" data-phase="0" data-search="llm modelo lenguaje token prediccion alucinacion como funciona fundamentos">
+            <button class="module__head" aria-expanded="false" aria-controls="m1-body">
+              <div class="module__row">
+                <div class="module__num">1</div>
+                <span class="module__dur">1 semana</span>
+              </div>
+              <div class="module__title">Cómo funciona realmente un LLM</div>
+              <p class="module__desc">Qué es un modelo de lenguaje, por qué "predice" y no "piensa", y de dónde salen las alucinaciones.</p>
+              <div class="module__tags">
+                <span class="tag">LLM</span><span class="tag">tokens</span><span class="tag">predicción</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+              </div>
+            </button>
+            <div class="module__body" id="m1-body">
+              <div class="lead-in">Objetivo: que puedas explicarle a otra persona, en una frase, <strong>qué hace un LLM y qué no</strong>.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve entender esto?</strong> Porque casi todos los errores al usar IA nacen de creer que "piensa" o que "sabe". Cuando entendés qué hace realmente, dejás de sorprenderte cuando falla y sabés cuándo confiar y cuándo verificar.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Pensá en el teclado del celular: escribís <em>"Voy camino a…"</em> y te sugiere <em>"casa"</em>. Un LLM hace exactamente eso, pero millones de veces más potente. Adivina cuál es la palabra más probable que sigue, la agrega, y vuelve a adivinar la siguiente. Encadenando adivinanzas, arma frases, párrafos y respuestas enteras.</p>
+              </div>
+              <div class="example">
+                <div class="example__label">Ejemplo concreto</div>
+                <p>Si le das <em>"El cielo despejado de día es de color…"</em>, responde <em>"azul"</em>. No lo "sabe" como un dato guardado: en todo el texto que leyó, después de esa frase venía "azul" casi siempre. La IA no recuerda hechos, reconoce patrones. Esa diferencia lo explica casi todo.</p>
+              </div>
+
+              <h4>La idea que lo cambia todo</h4>
+              <p>
+                Un <strong>LLM</strong> (Large Language Model, modelo de lenguaje grande) es, en esencia,
+                una máquina de <em>autocompletar</em> extraordinariamente buena. Se entrenó con una porción
+                enorme de texto de internet y aprendió una sola habilidad: dado un texto, <strong>predecir
+                cuál es el fragmento (token) más probable que viene después</strong>. Lo hace una y otra
+                vez, palabra por palabra, hasta formar una respuesta completa.
+              </p>
+              <div class="analogy">
+                <span class="ico">🎭</span>
+                <p><strong>Otra forma de verlo:</strong> es como un actor de improvisación que leyó millones de libros.
+                Le tirás un tema y sigue la escena de forma convincente — pero no consulta ninguna enciclopedia:
+                improvisa lo que <em>suena</em> correcto. Por eso brilla y por eso, a veces, inventa con total naturalidad.</p>
+              </div>
+              <p>
+                Esto explica su comportamiento entero. No consulta una base de datos con "la verdad": <em>genera</em>
+                texto plausible. Por eso a veces produce con total seguridad datos, citas o funciones que no existen.
+                A eso se le llama <strong>alucinación</strong>, y no es un bug que se pueda "arreglar": es una
+                consecuencia directa de cómo funciona. Entender esto es lo que te vuelve un usuario crítico.
+              </p>
+
+              <h4>Lo que hace bien vs. lo que no</h4>
+              <div class="vs">
+                <div class="vs__col vs__good">
+                  <div class="vs__label">✓ Fuerte en</div>
+                  <p>Transformar texto (resumir, traducir, reescribir), generar borradores, explicar y razonar sobre lo que le diste en el contexto, y hacer de "par" al que le tirás ideas.</p>
+                </div>
+                <div class="vs__col vs__bad">
+                  <div class="vs__label">✕ Débil en</div>
+                  <p>Ser fuente de verdad, saber hechos posteriores a su entrenamiento, hacer cálculos exactos de forma confiable, y recordar cosas que no estén en la conversación actual.</p>
+                </div>
+              </div>
+
+              <div class="note note--key">
+                <strong class="note__t">Conclusión del módulo</strong>
+                <p>La IA no busca respuestas: las <em>genera</em>. Es brillante para transformar y proponer, y poco confiable como oráculo de hechos. Esa distinción es la base de todo lo que sigue.</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Hacelos en el chat que uses. La idea no es "acertar", es sentir el concepto en tus manos.</p>
+
+                <div class="ex">
+                  <div class="ex__q">
+                    <div class="ex__tagline">Ejercicio 1 · Conceptual</div>
+                    <p>Explicá con tus palabras, en una sola frase, por qué un LLM puede inventar una cita de un libro que no existe.</p>
+                  </div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar respuesta</span></button>
+                  <div class="ex__a">
+                    <p>Porque no recupera la cita de ningún lado: <strong>genera</strong> la secuencia de palabras que estadísticamente parece una cita creíble para ese contexto. "Parecer verdadera" y "ser verdadera" son cosas distintas para el modelo.</p>
+                  </div>
+                </div>
+
+                <div class="ex">
+                  <div class="ex__q">
+                    <div class="ex__tagline">Ejercicio 2 · Práctico</div>
+                    <p>Pedile al chat que te explique un tema que <em>vos</em> dominás a fondo. Buscá activamente el error o la imprecisión.</p>
+                    <p class="hint">Pista: siempre hay uno. Anotá cuál fue. Ese hallazgo te vacuna contra confiar ciegamente.</p>
+                  </div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver qué observar</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a">
+                    <p>Fijate si: (a) afirma algo con seguridad que es matiz o directamente falso, (b) simplifica de más un caso borde, o (c) mezcla dos conceptos parecidos. Todo eso es "predicción plausible" fallando. <strong>Ahora imaginá ese mismo error en un tema que NO dominás.</strong> Por eso se verifica.</p>
+                  </div>
+                </div>
+
+                <div class="ex">
+                  <div class="ex__q">
+                    <div class="ex__tagline">Ejercicio 3 · Cálculo</div>
+                    <p>Pedile una multiplicación de dos números largos (ej: 84739 × 2913) sin permitirle usar herramientas. Verificá con una calculadora.</p>
+                  </div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver qué demuestra</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a">
+                    <p>Puede fallar, porque <strong>predice</strong> el resultado en vez de <strong>calcularlo</strong>. Los modelos modernos suelen acertar o delegan en una herramienta, pero el punto queda: cuando necesitás exactitud, dale herramientas (Fase 3) o verificá. No asumas.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m1" /> Marcar módulo 1 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- M2 -->
+          <article class="module" id="m2" data-phase="0" data-search="vocabulario token contexto ventana temperatura system prompt metodo estudio glosario">
+            <button class="module__head" aria-expanded="false" aria-controls="m2-body">
+              <div class="module__row">
+                <div class="module__num">2</div>
+                <span class="module__dur">1 semana</span>
+              </div>
+              <div class="module__title">Vocabulario esencial y método de estudio</div>
+              <p class="module__desc">Los 6 términos que son el tablero de control, y cómo estudiar IA sin perderte en el hype.</p>
+              <div class="module__tags">
+                <span class="tag">contexto</span><span class="tag">temperatura</span><span class="tag">método</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+              </div>
+            </button>
+            <div class="module__body" id="m2-body">
+              <div class="lead-in">No podés dirigir algo cuyos controles no entendés. Estos términos <strong>son</strong> los controles.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Estas 6 palabras explican por qué la IA a veces "se olvida", por qué a veces inventa, y cómo hacerla más precisa o más creativa cuando vos quieras. Es el manual del auto antes de manejarlo.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>No te asustes con los nombres técnicos: cada término es una perilla del tablero. Vas a usar tres todo el tiempo — <strong>prompt</strong> (lo que le pedís), <strong>contexto</strong> (lo que recuerda de la charla) y <strong>temperatura</strong> (si responde más seguro o más creativo). Los otros tres son para entender qué pasa por debajo.</p>
+              </div>
+
+              <h4>El tablero de control</h4>
+              <ul class="ul">
+                <li><strong>Token:</strong> la unidad con la que la IA lee y escribe. No son palabras enteras: son pedacitos (~4 caracteres). Todo se mide y se cobra en tokens.</li>
+                <li><strong>Prompt:</strong> lo que le mandás. Instrucción + contexto + pregunta. Acá se decide el 80% de la calidad de la respuesta.</li>
+                <li><strong>Ventana de contexto:</strong> la "memoria de trabajo" del modelo — todo lo que puede tener presente a la vez. Es finita. Cuando se llena, empieza a olvidar el principio.</li>
+                <li><strong>Alucinación:</strong> cuando inventa datos o fuentes. Consecuencia de cómo funciona, no un error puntual.</li>
+                <li><strong>Temperatura:</strong> cuán "creativo" vs. "predecible" responde. Baja = seguro y repetible. Alta = variado y arriesgado.</li>
+                <li><strong>System prompt:</strong> la instrucción de fondo que define el rol y las reglas del modelo antes de que vos escribas. Es "quién es" la IA.</li>
+              </ul>
+
+              <div class="note note--key">
+                <strong class="note__t">Por qué esto no es trivia</strong>
+                <p>Cuando entendés que el contexto es <em>finito</em>, dejás de tirar todo junto y aprendés a darle solo lo relevante. Cuando entendés que <em>predice</em>, dejás de esperar exactitud. El vocabulario cambia cómo pedís.</p>
+              </div>
+
+              <h4>Cómo estudiar esto (contra la inmediatez)</h4>
+              <p>
+                Nadie aprende IA de verdad en un fin de semana. La trampa del hype es querer "resultados ya".
+                El método que funciona es aburrido y efectivo: <strong>concepto → práctica chica → proyecto real</strong>.
+                Cada módulo de este plan tiene esa forma. No pases al siguiente hasta hacer los ejercicios: leer no es entender, y entender no es saber hacer.
+              </p>
+              <div class="analogy">
+                <span class="ico">🏗️</span>
+                <p><strong>Analogía:</strong> es como la construcción. Nadie levanta el segundo piso antes que los cimientos.
+                Si te salteás los fundamentos, todo lo que construyas encima se te viene abajo en el primer caso difícil.</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Fijar el vocabulario ahora te ahorra confusión en todas las fases siguientes.</p>
+
+                <div class="ex">
+                  <div class="ex__q">
+                    <div class="ex__tagline">Ejercicio 1 · Relacionar</div>
+                    <p>Una conversación muy larga empieza a "olvidar" instrucciones que diste al principio. ¿Qué concepto del tablero explica esto y qué harías al respecto?</p>
+                  </div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a">
+                    <p>La <strong>ventana de contexto</strong> se llenó y lo más viejo queda fuera de la memoria de trabajo. Solución: recordarle lo importante, resumir la conversación, o arrancar un chat nuevo con solo lo esencial. (Esto lo profundizamos en el módulo 6.)</p>
+                  </div>
+                </div>
+
+                <div class="ex">
+                  <div class="ex__q">
+                    <div class="ex__tagline">Ejercicio 2 · Criterio</div>
+                    <p>Vas a generar 20 variantes creativas de un eslogan, y por otro lado a extraer datos de una factura en formato fijo. ¿Qué temperatura conviene en cada caso y por qué?</p>
+                  </div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a">
+                    <p>Eslóganes → <strong>temperatura alta</strong>: querés variedad y sorpresa. Extraer datos → <strong>temperatura baja</strong>: querés precisión y que no "invente". La misma herramienta, dos configuraciones opuestas según el objetivo.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m2" /> Marcar módulo 2 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FASE 1 ================= -->
+      <section class="phase reveal-up" id="fase1" style="--accent:var(--c-blue)">
+        <p class="phase__eyebrow">Fase 1</p>
+        <h3 class="phase__title">Hablar con la IA: prompting y criterio</h3>
+        <p class="phase__desc">
+          Acá está la raíz de tu problema. "Le pido lo que quiero" casi siempre significa <em>pedir poco</em>.
+          Vas a aprender a estructurar pedidos y —clave— a no creerle todo.
+        </p>
+
+        <div class="modules">
+
+          <!-- M3 -->
+          <article class="module" id="m3" data-phase="1" data-search="prompt rol contexto tarea formato few-shot ejemplos estructura pedir">
+            <button class="module__head" aria-expanded="false" aria-controls="m3-body">
+              <div class="module__row"><div class="module__num">3</div><span class="module__dur">1–2 semanas</span></div>
+              <div class="module__title">Anatomía de un buen prompt</div>
+              <p class="module__desc">Los 4 ingredientes que transforman un pedido pobre en uno que la IA puede ejecutar bien.</p>
+              <div class="module__tags"><span class="tag">rol</span><span class="tag">contexto</span><span class="tag">formato</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m3-body">
+              <div class="lead-in">Este módulo resuelve directamente lo que te trajo acá. Leelo dos veces.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Es la diferencia entre recibir algo genérico que no te sirve y recibir exactamente lo que necesitabas, a la primera. La mayoría de la frustración con la IA se arregla acá.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Imaginá que pedís comida por teléfono y solo decís <em>"tráeme algo rico"</em>. Te puede llegar cualquier cosa. Si en cambio decís <em>"una pizza grande de muzzarella, sin aceitunas, cortada en 8"</em>, llega lo que querías. Con la IA es igual: <strong>el detalle que le das es la calidad que recibís</strong>. No adivina tu mente; trabaja con lo que le contás.</p>
+              </div>
+
+              <h4>Por qué "pedir lo que quiero" no alcanza</h4>
+              <p>
+                La IA no lee tu mente ni conoce tu contexto. Cuando le pedís poco, rellena los huecos con
+                suposiciones genéricas — y por eso el resultado no encaja con lo que necesitabas. Un buen prompt
+                no es magia ni "palabras mágicas": es <strong>darle la información que le falta para no adivinar</strong>.
+              </p>
+
+              <h4>Los 4 ingredientes</h4>
+              <ul class="ul">
+                <li><strong>Rol:</strong> quién querés que sea. <em>"Actuá como arquitecto de software senior revisando esto por seguridad."</em></li>
+                <li><strong>Contexto:</strong> qué necesita saber. El proyecto, el objetivo, las restricciones, quién lo va a leer.</li>
+                <li><strong>Tarea:</strong> qué querés, concreto y acotado. "Reescribí" es vago; "reescribí en 3 bullets para un README" es dirigible.</li>
+                <li><strong>Formato:</strong> cómo lo querés de vuelta. Tabla, JSON, lista, tono, largo. Si no lo decís, lo inventa.</li>
+              </ul>
+
+              <h4>Compará vos mismo</h4>
+              <div class="vs">
+                <div class="vs__col vs__bad">
+                  <div class="vs__label">✕ Pedido pobre</div>
+                  <div class="code">hazme una función de login</div>
+                  <p>Devuelve código genérico que no encaja con tu stack, tu manejo de errores ni tu seguridad.</p>
+                </div>
+                <div class="vs__col vs__good">
+                  <div class="vs__label">✓ Pedido dirigido</div>
+                  <div class="code">Actuá como dev backend senior.
+Contexto: API en Node/Express con JWT.
+Tarea: escribí el endpoint de login que valide
+email y password (bcrypt), devuelva un JWT de 1h,
+y responda 401 si las credenciales son inválidas.
+Formato: solo el handler + 3 bullets con las
+decisiones de seguridad.</div>
+                  <p>Encaja, es defendible y encima aprendés del "por qué".</p>
+                </div>
+              </div>
+
+              <div class="note note--tip">
+                <strong class="note__t">Técnica clave: few-shot</strong>
+                <p>Darle 1–3 <em>ejemplos</em> de lo que querés funciona mejor que describirlo. El modelo aprende del patrón. "Convertí estos nombres a este formato: Juan Pérez → jperez. Ahora hacé lo mismo con esta lista."</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">El objetivo: que el prompt deje de ser una frase suelta y pase a ser una instrucción.</p>
+
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Reescribir</div>
+                    <p>Tomá este pedido pobre — <em>"escribime un email para mi jefe"</em> — y reescribilo con los 4 ingredientes.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p><strong>Rol:</strong> "Actuá como un colega directo y cordial." <strong>Contexto:</strong> "Le escribo a mi jefe para pedir 2 días libres la semana que viene; tengo el trabajo al día." <strong>Tarea:</strong> "Redactá el email pidiéndolos." <strong>Formato:</strong> "Máximo 4 líneas, tono profesional pero cercano, en español." La diferencia con "escribime un email" es abismal.</p></div>
+                </div>
+
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · A/B</div>
+                    <p>Mandá al chat tu versión pobre y tu versión dirigida <em>del mismo pedido</em>. Compará las dos respuestas.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver qué observar</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Vas a ver que la versión pobre obliga a la IA a suponer (y suele errar el tono, el largo o el foco), mientras que la dirigida acierta a la primera. <strong>Guardá los prompts que te funcionan</strong>: estás empezando tu biblioteca personal.</p></div>
+                </div>
+
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 3 · Few-shot</div>
+                    <p>Inventá una tarea de transformación (ej: convertir títulos a slugs URL) y resolvela dándole 2 ejemplos en vez de explicarle la regla.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver ejemplo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p><code class="inline">"Mi Primer Post" → mi-primer-post</code> · <code class="inline">"Guía de IA 2024" → guia-de-ia-2024</code> · "Ahora convertí: 'Cómo Empezar Hoy'". El modelo infiere la regla (minúsculas, guiones, sin tildes) sola. Menos palabras, más precisión.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m3" /> Marcar módulo 3 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- M4 -->
+          <article class="module" id="m4" data-phase="1" data-search="tecnicas prompting descomponer cadena pensamiento chain of thought iterar rol negativo">
+            <button class="module__head" aria-expanded="false" aria-controls="m4-body">
+              <div class="module__row"><div class="module__num">4</div><span class="module__dur">1–2 semanas</span></div>
+              <div class="module__title">Técnicas que suben el nivel</div>
+              <p class="module__desc">Descomponer, pedir razonamiento, iterar y restringir. El salto de "usuario" a "director".</p>
+              <div class="module__tags"><span class="tag">descomponer</span><span class="tag">iterar</span><span class="tag">chain-of-thought</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m4-body">
+              <div class="lead-in">Con los 4 ingredientes ya escribís buenos prompts. Estas técnicas los vuelven <strong>poderosos</strong>.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para resolver cosas complejas con la IA sin que se te desarme el resultado. Es pasar de "pedir y aceptar" a "conversar y dirigir".</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Es como cocinar una receta difícil: no tirás todos los ingredientes juntos a la olla y rezás. Hacés un paso, probás, corregís, seguís. Con la IA igual — la dividís en pasos, revisás cada uno y ajustás. La conversación es tu herramienta, no un solo pedido.</p>
+              </div>
+
+              <h4>Cuatro palancas</h4>
+              <ul class="ul">
+                <li><strong>Descomponer:</strong> tareas grandes en pasos. "Primero hagamos el plan, después el código." No pidas todo de una — lo grande se revisa mal y se corrige peor.</li>
+                <li><strong>Pedir que razone (chain-of-thought):</strong> "explicá tu razonamiento paso a paso antes de responder" mejora notablemente las tareas complejas o de lógica.</li>
+                <li><strong>Iterar:</strong> la primera respuesta es un borrador, no un veredicto. "Bien, ahora hacelo más corto y sacá el tercer punto." La conversación es la herramienta.</li>
+                <li><strong>Restringir:</strong> decile qué <em>no</em> hacer. "Sin jerga, sin introducción, no inventes datos que no te di." Los límites mejoran el foco.</li>
+              </ul>
+
+              <div class="note note--key">
+                <strong class="note__t">El cambio de mentalidad</strong>
+                <p>Un usuario manda un prompt y acepta lo que sale. Un director <em>conversa</em>: descompone, revisa, corrige y acota hasta que el resultado es exactamente el que necesita. La IA ejecuta; vos liderás la conversación.</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Practicá dirigir, no solo pedir.</p>
+
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Descomponer</div>
+                    <p>Elegí una tarea grande (ej: "planear una web para mi emprendimiento"). En vez de pedirla entera, dirigila en al menos 3 pasos encadenados.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver ejemplo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>(1) "Ayudame a definir el objetivo y el público." (2) "Con eso, proponé las secciones de la web." (3) "Para la sección de inicio, escribí el texto." Cada paso usa la salida del anterior. Controlás el rumbo en cada punto.</p></div>
+                </div>
+
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Razonamiento</div>
+                    <p>Dale un acertijo de lógica dos veces: una pidiendo solo la respuesta, otra pidiendo que razone paso a paso antes. Compará la tasa de acierto.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver qué demuestra</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Casi siempre acierta más cuando "piensa en voz alta". Al generar los pasos, cada paso se apoya en el anterior y reduce el error. <strong>Truco práctico:</strong> para problemas difíciles, siempre pedile el razonamiento.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m4" /> Marcar módulo 4 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- M5 -->
+          <article class="module" id="m5" data-phase="1" data-search="verificar verificacion pensamiento critico alucinacion checklist confiar fuentes">
+            <button class="module__head" aria-expanded="false" aria-controls="m5-body">
+              <div class="module__row"><div class="module__num">5</div><span class="module__dur">1 semana</span></div>
+              <div class="module__title">Verificar, no confiar</div>
+              <p class="module__desc">La habilidad que separa a quien usa IA de quien la sabe usar. Un checklist para no comerte una macana.</p>
+              <div class="module__tags"><span class="tag">criterio</span><span class="tag">verificación</span><span class="tag">riesgo</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m5-body">
+              <div class="lead-in">La IA es un pasante brillante y rapidísimo que a veces miente sin saber que miente. Vos firmás el trabajo.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para no quedar mal ni tomar una mala decisión por confiar en algo que la IA inventó. Esta es LA habilidad que separa a quien usa IA de quien la sabe usar.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Tratá a la IA como a un compañero muy capaz pero recién llegado: te da respuestas rápidas y bien redactadas, pero no las firmes sin mirarlas. Para un chiste o una idea, da igual si se equivoca. Para algo que importa —un dato para tu jefe, una dosis, un contrato— <strong>chequealo en una fuente real antes de usarlo</strong>.</p>
+              </div>
+
+              <h4>Tu checklist de verificación</h4>
+              <ul class="ul ul--check">
+                <li>¿Puedo confirmar los datos en una fuente real? Hacelo con lo importante.</li>
+                <li>¿El código corre? Nunca uses código que no ejecutaste o no entendés.</li>
+                <li>¿Cita librerías, funciones o fuentes? Verificá que existan — las inventa seguido.</li>
+                <li>¿Me suena demasiado redondo? La sobreconfianza es una bandera roja.</li>
+                <li>¿Entiendo <em>por qué</em> propone esto? Si no, pedí que lo explique antes de aceptar.</li>
+              </ul>
+
+              <div class="note note--warn">
+                <strong class="note__t">La trampa del "parece bien"</strong>
+                <p>El resultado casi siempre <em>parece</em> correcto: está bien escrito, tiene buena pinta. El problema aparece en los bordes — el dato sutil, el caso nulo, el permiso mal chequeado. Si no sabés lo suficiente para revisarlo, no sabés lo suficiente para usarlo en algo que importe. Por eso la Fase 0 va primero.</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Entrená el músculo de dudar con criterio.</p>
+
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Caza-alucinaciones</div>
+                    <p>Pedile "5 estudios científicos con autor y año sobre [un tema de nicho]". Buscá cada uno para ver cuáles existen de verdad.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver qué esperar</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Es probable que algunos estén inventados o mezclen autor y título. Es la alucinación en acción. Lección: <strong>para datos verificables, pedí fuentes y verificalas</strong>, o usá una herramienta con acceso real a la web.</p></div>
+                </div>
+
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Criterio de riesgo</div>
+                    <p>Clasificá estas tareas por cuánto hay que verificar: (a) hacer una lluvia de ideas, (b) redactar un contrato, (c) resumir un texto que le pegaste, (d) darte una dosis de un medicamento.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Bajo riesgo: (a) lluvia de ideas y (c) resumir algo que ya está en el contexto — el error cuesta poco. Alto riesgo: (b) contrato (consecuencias legales) y (d) medicamento (¡nunca! consultá un profesional). <strong>Regla:</strong> a mayor costo del error, mayor verificación — o directamente no delegues.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m5" /> Marcar módulo 5 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- M6 -->
+          <article class="module" id="m6" data-phase="1" data-search="contexto ventana conversaciones largas memoria resumir chat nuevo gestion">
+            <button class="module__head" aria-expanded="false" aria-controls="m6-body">
+              <div class="module__row"><div class="module__num">6</div><span class="module__dur">1 semana</span></div>
+              <div class="module__title">Gestión del contexto y conversaciones largas</div>
+              <p class="module__desc">Por qué la IA "se olvida", cuándo empezar de cero y cómo mantener la conversación afilada.</p>
+              <div class="module__tags"><span class="tag">contexto</span><span class="tag">memoria</span><span class="tag">workflow</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m6-body">
+              <div class="lead-in">El contexto es finito y valioso. Administrarlo bien es una habilidad en sí misma.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para que la IA no "empeore" a mitad de una charla larga y para saber exactamente qué hacer cuando empieza a olvidarse de lo que le pediste.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Imaginá una charla de café de tres horas: al final, nadie se acuerda con exactitud de lo que se dijo al principio. La IA tiene el mismo límite — una "memoria de trabajo" que se llena. Cuando notás que se contradice o se olvida, casi nunca es que "se puso tonta": es que se le llenó la memoria. La solución es simple y la ves más abajo.</p>
+              </div>
+
+              <h4>Qué pasa cuando la conversación crece</h4>
+              <p>
+                Cada mensaje que va y viene ocupa espacio en la ventana de contexto. Cuando se llena, el modelo
+                empieza a "perder de vista" lo más viejo, y notás que se olvida de instrucciones que diste al principio
+                o se contradice. No es que "se puso tonto": se quedó sin memoria de trabajo para lo importante.
+              </p>
+              <h4>Tácticas que funcionan</h4>
+              <ul class="ul">
+                <li><strong>Chat nuevo por tema:</strong> no arrastres una conversación de horas para una pregunta nueva. Empezá limpio.</li>
+                <li><strong>Recordá lo clave:</strong> si algo es importante y viene de lejos, repetilo. "Recordá que estamos usando Python 3.11 y sin librerías externas."</li>
+                <li><strong>Pedir un resumen:</strong> "Resumí en 5 puntos las decisiones que tomamos" — y usalo como arranque de un chat nuevo.</li>
+                <li><strong>Contexto al frente:</strong> poné lo esencial al principio del mensaje, no enterrado al final de un texto largo.</li>
+              </ul>
+
+              <div class="note note--tip">
+                <strong class="note__t">Regla práctica</strong>
+                <p>Si sentís que la IA "empeoró" a mitad de una sesión larga, el problema casi nunca es el modelo: es el contexto saturado. Resumí y reiniciá. Es como limpiar el escritorio para volver a pensar claro.</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Aprendé a administrar la memoria de la IA a tu favor.</p>
+
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Handoff</div>
+                    <p>En una conversación larga que tengas, pedile "resumí en 6 bullets todo lo decidido para poder continuar en otro chat". Abrí un chat nuevo, pegá el resumen y seguí.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver por qué sirve</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Acabás de hacer un "traspaso de contexto" manual: comprimiste una conversación enorme en lo esencial y arrancaste fresco sin perder el hilo. Es una de las técnicas más útiles y menos usadas.</p></div>
+                </div>
+
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Diagnóstico</div>
+                    <p>Pensá en la última vez que la IA "se puso torpe" a mitad de una charla. ¿Fue el modelo o el contexto? ¿Qué harías distinto?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Casi siempre es contexto saturado o instrucciones enterradas. Lo que harías distinto: resumir y reiniciar, o repetir la instrucción clave al frente del mensaje. Diagnosticar bien te ahorra pelear con la herramienta.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m6" /> Marcar módulo 6 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FASE 2 ================= -->
+      <section class="phase reveal-up" id="fase2" style="--accent:var(--c-red)">
+        <p class="phase__eyebrow">Fase 2</p>
+        <h3 class="phase__title">IA para desarrolladores</h3>
+        <p class="phase__desc">
+          Como dev tenés algo mejor que el chat: IA metida dentro de tu flujo, con contexto de tu código.
+          Pero el poder trae una trampa — delegar el pensamiento, no solo el tipeo.
+        </p>
+
+        <div class="modules">
+
+          <!-- M7 -->
+          <article class="module" id="m7" data-phase="2" data-search="herramientas copilot cursor claude code editor autocompletado agente terminal ide dev">
+            <button class="module__head" aria-expanded="false" aria-controls="m7-body">
+              <div class="module__row"><div class="module__num">7</div><span class="module__dur">1 semana</span></div>
+              <div class="module__title">Las herramientas del dev</div>
+              <p class="module__desc">Autocompletado, editores con IA y agentes de terminal. Cuál usar según cuánto contexto necesita la tarea.</p>
+              <div class="module__tags"><span class="tag">Copilot</span><span class="tag">Cursor</span><span class="tag">Claude Code</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m7-body">
+              <div class="lead-in">Salir del navegador y meter la IA en tu editor es el primer gran salto de productividad como dev.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para elegir la herramienta correcta según la tarea, en vez de copiar y pegar del chat todo el día. La herramienta justa te ahorra horas.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Aunque no programes, la idea aplica: un <strong>editor de código</strong> es como el Word de quien programa, y hoy varios tienen IA integrada que "conoce" el proyecto entero. La lección universal es simple — <strong>cuanto más contexto tiene la herramienta sobre tu trabajo, mejor te ayuda</strong>. Un asistente que ve todos tus archivos rinde muchísimo más que uno al que le explicás todo de cero cada vez.</p>
+              </div>
+
+              <h4>El espectro de herramientas</h4>
+              <ul class="ul">
+                <li><strong>Autocompletado en el editor</strong> (GitHub Copilot, Cursor Tab): completa mientras escribís. Ideal para boilerplate y lo repetitivo. Vos seguís al volante, línea a línea.</li>
+                <li><strong>Editores con IA</strong> (Cursor, Windsurf): entienden tu proyecto entero. Les pedís cambios en lenguaje natural sobre varios archivos a la vez.</li>
+                <li><strong>Agentes de terminal</strong> (Claude Code): leen, editan, corren tests y usan herramientas en tu repo. Vos dirigís; el agente ejecuta tareas de varios pasos.</li>
+                <li><strong>La API</strong> (SDKs): cuando querés construir <em>tus propias</em> apps con IA adentro. Es toda la Fase 3.</li>
+              </ul>
+
+              <div class="note note--key">
+                <strong class="note__t">Regla de oro</strong>
+                <p>Cuanto más contexto tiene la herramienta de tu proyecto, mejor te dirige. El chat pelado no sabe nada de tu código; un agente en tu repo sabe todo. Elegí la herramienta según cuánto contexto necesita la tarea.</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Elegir bien la herramienta es la mitad del trabajo.</p>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Matching</div>
+                    <p>Para cada tarea, ¿qué herramienta encaja mejor? (a) completar un bucle repetitivo, (b) renombrar un concepto en 12 archivos, (c) "agregá tests y corrélos hasta que pasen".</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>(a) Autocompletado — contexto local, línea a línea. (b) Editor con IA — necesita ver varios archivos. (c) Agente de terminal — es una tarea de varios pasos que requiere ejecutar y reaccionar. A más pasos y más contexto, más "arriba" en el espectro.</p></div>
+                </div>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Práctico</div>
+                    <p>Instalá <em>una</em> herramienta con contexto (Cursor o Claude Code) en un proyecto de juguete y pedile una tarea chica real.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver qué notar</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Prestá atención a la diferencia con el chat: la herramienta ya conoce tus archivos, tus convenciones, tus imports. No tenés que explicarle el contexto — ya lo tiene. Ese es el salto.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m7" /> Marcar módulo 7 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- M8 -->
+          <article class="module" id="m8" data-phase="2" data-search="dirigir codigo bugs revisar code review arquitectura junior pedazos delegar">
+            <button class="module__head" aria-expanded="false" aria-controls="m8-body">
+              <div class="module__row"><div class="module__num">8</div><span class="module__dur">2 semanas</span></div>
+              <div class="module__title">Dirigir IA en código sin comerte los bugs</div>
+              <p class="module__desc">El error clásico del dev: delegar el pensamiento, no solo el tipeo. El flujo que sí funciona.</p>
+              <div class="module__tags"><span class="tag">code review</span><span class="tag">arquitectura</span><span class="tag">criterio</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m8-body">
+              <div class="lead-in">Si no sabés JavaScript, ¿cómo vas a revisar lo que la IA escribe en React? Fundamentos primero, siempre.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para que la IA acelere tu trabajo en vez de llenarte de código que no entendés y no podés arreglar cuando falla.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>El principio vale para cualquier trabajo, no solo programar: <strong>podés delegar las manos, pero no el cerebro</strong>. Un arquitecto puede dejar que otros levanten la pared, pero él decide dónde va y revisa que esté derecha. Si delegás también las decisiones y no entendés lo que recibís, quedás atado a algo que no podés sostener.</p>
+              </div>
+
+              <h4>El flujo que funciona</h4>
+              <ul class="ul">
+                <li><strong>1. Diseñá vos.</strong> Decidí la arquitectura y el enfoque antes de generar nada. Ese es tu trabajo, no el de la IA.</li>
+                <li><strong>2. Dale contexto.</strong> Convenciones del proyecto, el patrón que usás, el archivo vecino que tiene que imitar.</li>
+                <li><strong>3. Pedí en pedazos.</strong> Función por función, no "hacé toda la feature". Lo grande se revisa mal.</li>
+                <li><strong>4. Revisá como si lo escribiera un junior.</strong> Porque más o menos así es. Leé cada línea.</li>
+                <li><strong>5. Probá de verdad.</strong> Corré el código, corré los tests, tocá los bordes. "Compila" no es "funciona".</li>
+              </ul>
+
+              <div class="vs">
+                <div class="vs__col vs__bad">
+                  <div class="vs__label">✕ Delegar el cerebro</div>
+                  <div class="code">armame toda la app de tareas con
+auth, base de datos y deploy</div>
+                  <p>Recibís un monolito que no entendés, no podés debuggear y no sabés si es seguro.</p>
+                </div>
+                <div class="vs__col vs__good">
+                  <div class="vs__label">✓ Delegar las manos</div>
+                  <div class="code">Ya definí la arquitectura (hexagonal,
+repos + casos de uso). Empecemos por
+CrearTarea: acá está la interfaz del
+repo y un caso de uso vecino de
+referencia. Escribí solo CrearTarea
+siguiendo ese patrón.</div>
+                  <p>Recibís algo que encaja, entendés y podés defender en un review.</p>
+                </div>
+              </div>
+
+              <div class="note note--warn">
+                <strong class="note__t">El costo oculto de copiar y pegar</strong>
+                <p>El código que no entendés es deuda técnica desde el minuto cero. Cuando falle (y va a fallar), no vas a poder arreglarlo. La IA acelera al que sabe; al que no sabe, lo hunde más rápido.</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Practicá dirigir las manos, no tercerizar el cerebro.</p>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Plan primero</div>
+                    <p>Tomá una tarea real de tu trabajo. Escribí <em>vos</em> el plan en 5 bullets. Recién ahí abrí la IA y pedile solo el primer bullet.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver qué se siente</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Vas a sentir la diferencia entre dirigir y tercerizar. Vos tomaste las decisiones de arquitectura; la IA solo escribió una pieza que ya sabías cómo tenía que ser. Y podés revisarla porque la entendés.</p></div>
+                </div>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Caza-bug</div>
+                    <p>Pedile una función con un caso borde (ej: "dividir dos números"). Antes de usarla, encontrá vos el caso que rompe (división por cero, negativos, no-números).</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver el punto</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Muchas veces la función "feliz" está perfecta pero el borde no está cubierto. Ese hueco es exactamente lo que un review humano tiene que atrapar. Si no lo viste vos, en producción lo ve el usuario.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m8" /> Marcar módulo 8 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- M9 -->
+          <article class="module" id="m9" data-phase="2" data-search="workflows automatizacion scripts pipelines commits documentacion tests repetitivo">
+            <button class="module__head" aria-expanded="false" aria-controls="m9-body">
+              <div class="module__row"><div class="module__num">9</div><span class="module__dur">1–2 semanas</span></div>
+              <div class="module__title">Workflows y automatización con IA</div>
+              <p class="module__desc">Dónde la IA multiplica de verdad tu día: lo repetitivo, la documentación, los tests, los scripts.</p>
+              <div class="module__tags"><span class="tag">automatización</span><span class="tag">tests</span><span class="tag">docs</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m9-body">
+              <div class="lead-in">La mayor ganancia no es escribir features nuevas: es todo lo que rodea al código y que odiás hacer.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para recuperar horas de tu semana automatizando lo tedioso y repetitivo, y reservar tu cabeza para lo que de verdad requiere criterio.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>No hace falta programar para aprovechar esto. La regla es universal: <strong>delegá lo aburrido y verificable, cuidá vos lo delicado.</strong> Ordenar una lista, pasar datos de un formato a otro, escribir un primer borrador — todo eso lo hace la IA en segundos. Lo que decide, arriesga o depende de tu juicio, lo revisás vos.</p>
+              </div>
+
+              <h4>Dónde rinde más</h4>
+              <ul class="ul">
+                <li><strong>Lo repetitivo:</strong> convertir formatos, generar datos de prueba, migrar sintaxis, escribir el boilerplate que ya sabés de memoria.</li>
+                <li><strong>Documentación:</strong> docstrings, READMEs, explicar código heredado. La IA es excelente resumiendo lo que ya existe.</li>
+                <li><strong>Tests:</strong> generar casos, incluidos los bordes que se te escapan. Igual: revisalos, no los aceptes a ciegas.</li>
+                <li><strong>Scripts puntuales:</strong> ese script de una sola vez para renombrar 300 archivos o parsear un log. Trabajo perfecto para delegar.</li>
+              </ul>
+
+              <div class="note note--tip">
+                <strong class="note__t">Criterio de delegación</strong>
+                <p>Delegá lo que es tedioso y verificable de un vistazo. Cuidá vos lo que es sutil, riesgoso o define la arquitectura. La IA es una palanca: aplicala donde el trabajo es mecánico, no donde requiere criterio.</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Encontrá tu propio "trabajo tedioso" y delegalo bien.</p>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Tu lista</div>
+                    <p>Anotá 3 tareas repetitivas de tu semana que odiás. Elegí una y automatizala con IA de punta a punta.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver ejemplos</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Típicos ganadores: generar el changelog desde los commits, escribir tests para un módulo viejo, convertir un JSON gigante a otro formato, documentar una función legada. Elegí uno tedioso y verificable — y quedate con el tiempo que ganaste.</p></div>
+                </div>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Límite</div>
+                    <p>De esas 3 tareas, ¿hay alguna que <em>no</em> convenga delegar del todo? ¿Por qué?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Si una toca seguridad, datos sensibles o decisiones de diseño con consecuencias, delegá el borrador pero quedate con la revisión y la decisión final. El criterio no se terceriza.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m9" /> Marcar módulo 9 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FASE 3 ================= -->
+      <section class="phase reveal-up" id="fase3" style="--accent:var(--c-amber)">
+        <p class="phase__eyebrow">Fase 3</p>
+        <h3 class="phase__title">Construir con la API</h3>
+        <p class="phase__desc">
+          El salto que casi nadie da: dejar de <em>usar</em> apps de IA y empezar a <em>construirlas</em>.
+          Acá la IA es un componente de tu sistema, que vos programás y controlás.
+        </p>
+
+        <div class="modules">
+
+          <!-- M10 -->
+          <article class="module" id="m10" data-phase="3" data-search="api mensajes roles system user assistant parametros temperatura tokens sdk streaming construir llm app">
+            <button class="module__head" aria-expanded="false" aria-controls="m10-body">
+              <div class="module__row"><div class="module__num">10</div><span class="module__dur">2 semanas</span></div>
+              <div class="module__title">La API: mensajes, roles y parámetros</div>
+              <p class="module__desc">Cómo se le habla a un modelo desde código: el arreglo de mensajes, los roles y los parámetros que controlás.</p>
+              <div class="module__tags"><span class="tag">API</span><span class="tag">system prompt</span><span class="tag">SDK</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m10-body">
+              <div class="lead-in">El chat es una interfaz sobre la API. Cuando la entendés, podés poner IA dentro de cualquier programa tuyo.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para dejar de ser usuario de apps de IA y empezar a construir las tuyas: meter un modelo dentro de un programa, una web o un script y que trabaje solo.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Una <strong>API</strong> es simplemente la forma en que dos programas se hablan entre sí. Pensala como el mostrador de una cocina: vos (tu programa) dejás un pedido escrito y te devuelven el plato (la respuesta del modelo). El chat que usás todos los días no es más que una linda ventana sobre ese mostrador. Aprender la API es aprender a hacer el pedido vos mismo, desde tu propio programa.</p>
+              </div>
+
+              <h4>Qué es realmente "hablar con la API"</h4>
+              <p>
+                Cuando usás el chat, por debajo se arma una lista de <strong>mensajes</strong> y se manda al modelo.
+                Cada mensaje tiene un <strong>rol</strong>. Los tres que importan:
+              </p>
+              <ul class="ul">
+                <li><strong><code class="inline">system</code></strong>: las reglas de fondo. Define quién es la IA y cómo se comporta. Es tu system prompt del módulo 2.</li>
+                <li><strong><code class="inline">user</code></strong>: lo que dice el usuario (o tu programa).</li>
+                <li><strong><code class="inline">assistant</code></strong>: lo que respondió la IA. Se acumula para que la conversación tenga memoria.</li>
+              </ul>
+              <div class="aud aud--dev">
+                <span class="aud__tag">◆ Para quien programa</span>
+                <p>Este es un ejemplo <strong>real</strong> en Python con el SDK de Anthropic. La forma es casi idéntica en otros proveedores. Instalás la librería (<code class="inline">pip install anthropic</code>), guardás tu clave en la variable de entorno <code class="inline">ANTHROPIC_API_KEY</code> y llamás:</p>
+                <div class="code-wrap">
+                  <span class="code-label">◆ Python · llamada real a la API</span>
+                  <div class="code"><span class="c"># pip install anthropic</span>
+<span class="k">import</span> anthropic
+
+client = anthropic.Anthropic()   <span class="c"># lee ANTHROPIC_API_KEY del entorno</span>
+
+respuesta = client.messages.create(
+    model=<span class="s">"claude-sonnet-5"</span>,
+    max_tokens=500,
+    temperature=0.3,
+    system=<span class="s">"Sos un asistente que responde en 2 frases."</span>,
+    messages=[
+        {<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Explicá qué es una API."</span>},
+    ],
+)
+
+<span class="k">print</span>(respuesta.content[0].text)</div>
+                </div>
+                <p>Fijate que <code class="inline">system</code>, <code class="inline">temperature</code>, <code class="inline">max_tokens</code> y la lista de <code class="inline">messages</code> son exactamente los conceptos que vimos. La API no esconde nada raro: es el tablero de control del módulo 2, ahora en código.</p>
+              </div>
+
+              <h4>Los parámetros que controlás</h4>
+              <ul class="ul">
+                <li><strong>modelo:</strong> cuál usás. Más capaz = mejor y más caro. Elegí según la tarea.</li>
+                <li><strong>temperatura:</strong> creatividad vs. determinismo (módulo 2). En tu app la fijás vos.</li>
+                <li><strong>max_tokens:</strong> el largo máximo de la respuesta. Controla costo y evita respuestas infinitas.</li>
+                <li><strong>streaming:</strong> recibir la respuesta mientras se genera, como ves en el chat. Mejora la experiencia.</li>
+              </ul>
+
+              <div class="note note--key">
+                <strong class="note__t">La idea que desbloquea todo</strong>
+                <p>Una vez que podés llamar al modelo desde código, la IA deja de ser "un chat" y pasa a ser una función que podés meter en cualquier lado: un backend, un script, un botón de tu app. Ahí empezás a construir de verdad.</p>
+              </div>
+
+              <div class="project">
+                <span class="project__badge">◆ Proyecto · Incorporar un LLM</span>
+                <h5>Tu primera app con IA adentro</h5>
+                <p>Construí algo chico y real que use un LLM por API de punta a punta. No un chat: una herramienta con un propósito.</p>
+                <ol>
+                  <li><strong>Elegí un propósito acotado:</strong> un resumidor de artículos, un clasificador de emails en "urgente/normal", o un generador de títulos.</li>
+                  <li><strong>Conseguí una API key</strong> de un proveedor y guardala en una variable de entorno (nunca en el código).</li>
+                  <li><strong>Escribí el system prompt</strong> que define la tarea, y armá la llamada con el texto del usuario como mensaje <code class="inline">user</code>.</li>
+                  <li><strong>Manejá la respuesta y los errores:</strong> ¿qué pasa si la API falla o tarda? Tu programa no puede explotar.</li>
+                  <li><strong>Probalo con 5 entradas reales</strong> y ajustá el prompt hasta que sea confiable.</li>
+                </ol>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Antes del proyecto, asegurate de tener el modelo mental claro.</p>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Roles</div>
+                    <p>¿Por qué la conversación necesita que se guarden los mensajes <code class="inline">assistant</code> anteriores y no solo los <code class="inline">user</code>?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Porque el modelo no tiene memoria propia entre llamadas: la "memoria" es esa lista de mensajes que le reenviás. Si borrás lo que respondió antes, pierde el hilo de lo que ya dijo. La conversación completa <em>es</em> el contexto (módulo 6).</p></div>
+                </div>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Diseño</div>
+                    <p>Para un clasificador de emails en "urgente/normal", ¿qué temperatura y qué system prompt usarías?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Temperatura <strong>baja</strong> (querés consistencia, no creatividad). System prompt del estilo: <em>"Clasificá el email en exactamente una palabra: URGENTE o NORMAL. No expliques."</em> Restringir la salida hace el resultado fácil de usar en código.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m10" /> Marcar módulo 10 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- M11 -->
+          <article class="module" id="m11" data-phase="3" data-search="tool use function calling herramientas funciones json ejecutar acciones conectar">
+            <button class="module__head" aria-expanded="false" aria-controls="m11-body">
+              <div class="module__row"><div class="module__num">11</div><span class="module__dur">2 semanas</span></div>
+              <div class="module__title">Tool use (function calling)</div>
+              <p class="module__desc">Cómo darle a la IA "manos": funciones que puede pedir ejecutar para conectarla con el mundo real.</p>
+              <div class="module__tags"><span class="tag">tool use</span><span class="tag">funciones</span><span class="tag">integración</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m11-body">
+              <div class="lead-in">Un LLM solo genera texto. Con tool use, ese texto se convierte en acciones reales. Es el puente al mundo.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para que la IA deje de solo "hablar" y pueda hacer cosas: consultar datos actualizados, buscar en tu base, mandar un mensaje, calcular con precisión. Es la base de los agentes y de MCP.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Un modelo por sí solo es como una persona brillante encerrada en un cuarto sin ventanas: sabe muchísimo, pero no puede mirar afuera ni tocar nada. <strong>Tool use es darle un teléfono</strong>: ahora puede pedir "averiguame el clima" o "buscá este dato", alguien afuera lo hace, y le pasa la respuesta. La IA decide <em>qué</em> pedir; el mundo real le trae el dato.</p>
+              </div>
+
+              <h4>El concepto, sin vueltas</h4>
+              <p>
+                Le describís al modelo un conjunto de <strong>herramientas</strong> (funciones) que puede usar: qué hace cada una
+                y qué datos necesita. Cuando el modelo decide que necesita una, no la ejecuta él — te devuelve un pedido
+                estructurado: <em>"llamá a <code class="inline">get_clima(ciudad="Rosario")</code>"</em>. <strong>Tu código</strong> ejecuta la función real,
+                le devuelve el resultado, y el modelo sigue con esa información.
+              </p>
+              <div class="analogy">
+                <span class="ico">🤝</span>
+                <p><strong>Analogía:</strong> el modelo es un jefe que sabe <em>qué</em> hay que hacer pero no tiene manos.
+                Vos sos el equipo que ejecuta. Él pide "traeme el clima de Rosario"; vos vas, lo traés, y él arma la respuesta con ese dato real.</p>
+              </div>
+              <div class="code"><span class="c"># El ciclo de tool use</span>
+1. Le pasás al modelo la pregunta + la lista de herramientas
+2. El modelo responde: <span class="k">"quiero usar get_clima(ciudad='Rosario')"</span>
+3. TU código ejecuta get_clima('Rosario') → 24°C
+4. Le devolvés el resultado al modelo
+5. El modelo responde al usuario: <span class="k">"En Rosario hay 24°C."</span></div>
+
+              <div class="aud aud--dev">
+                <span class="aud__tag">◆ Para quien programa</span>
+                <p>Así se ve de verdad. Le describís la herramienta con un <em>schema</em> (nombre, para qué sirve y qué datos recibe) y, si el modelo decide usarla, te devuelve un bloque <code class="inline">tool_use</code> con los argumentos. Vos ejecutás la función real:</p>
+                <div class="code-wrap">
+                  <span class="code-label">◆ Python · definir y detectar una herramienta</span>
+                  <div class="code">tools = [{
+    <span class="s">"name"</span>: <span class="s">"get_clima"</span>,
+    <span class="s">"description"</span>: <span class="s">"Devuelve el clima actual de una ciudad."</span>,
+    <span class="s">"input_schema"</span>: {
+        <span class="s">"type"</span>: <span class="s">"object"</span>,
+        <span class="s">"properties"</span>: {<span class="s">"ciudad"</span>: {<span class="s">"type"</span>: <span class="s">"string"</span>}},
+        <span class="s">"required"</span>: [<span class="s">"ciudad"</span>],
+    },
+}]
+
+resp = client.messages.create(
+    model=<span class="s">"claude-sonnet-5"</span>, max_tokens=500, tools=tools,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"¿Qué clima hace en Rosario?"</span>}],
+)
+
+<span class="k">if</span> resp.stop_reason == <span class="s">"tool_use"</span>:
+    bloque = next(b <span class="k">for</span> b <span class="k">in</span> resp.content <span class="k">if</span> b.type == <span class="s">"tool_use"</span>)
+    resultado = get_clima(bloque.input[<span class="s">"ciudad"</span>])   <span class="c"># ← TU función real</span>
+    <span class="c"># le devolvés 'resultado' al modelo y él redacta la respuesta final</span></div>
+                </div>
+                <p><strong>Clave de seguridad:</strong> el modelo nunca ejecuta la función; solo la pide. Tu código decide si la corre — y puede validarla antes.</p>
+              </div>
+
+              <div class="note note--key">
+                <strong class="note__t">Por qué esto es enorme</strong>
+                <p>Tool use es lo que conecta la IA con datos actualizados, bases de datos, APIs, tu propia lógica de negocio. Sin esto, la IA solo "habla". Con esto, <em>actúa</em>. Y es la base técnica de los agentes (módulo 15) y de MCP (módulo 13).</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Fijá el ciclo mental antes de codearlo.</p>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Quién ejecuta</div>
+                    <p>Verdadero o falso: cuando usás tool use, el modelo ejecuta la función por sí mismo. Justificá.</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p><strong>Falso.</strong> El modelo solo <em>decide</em> qué función usar y con qué argumentos, y te lo pide. La ejecución la hace tu código. Esto es clave por seguridad: vos controlás qué se ejecuta de verdad y podés validarlo antes.</p></div>
+                </div>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Diseñar herramientas</div>
+                    <p>Querés un asistente que responda "¿cuánto gasté este mes?". ¿Qué herramienta(s) le darías y qué debería devolver cada una?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Una herramienta <code class="inline">obtener_gastos(mes)</code> que consulte tu base de datos y devuelva la lista o el total. El modelo la pide, tu código consulta la base real, y el modelo arma la respuesta en lenguaje natural. La IA razona; tus herramientas aportan los datos verdaderos.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m11" /> Marcar módulo 11 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- M12 -->
+          <article class="module" id="m12" data-phase="3" data-search="rag retrieval embeddings vector busqueda semantica documentos datos propios conocimiento">
+            <button class="module__head" aria-expanded="false" aria-controls="m12-body">
+              <div class="module__row"><div class="module__num">12</div><span class="module__dur">2–3 semanas</span></div>
+              <div class="module__title">RAG: darle tus datos a la IA</div>
+              <p class="module__desc">La técnica más usada para que la IA responda sobre tus documentos sin reentrenar el modelo.</p>
+              <div class="module__tags"><span class="tag">RAG</span><span class="tag">embeddings</span><span class="tag">búsqueda</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m12-body">
+              <div class="lead-in">"Quiero una IA que sepa de mi empresa / mis apuntes / mis productos." La respuesta casi siempre es RAG.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para que la IA responda sobre <em>tus</em> documentos (un manual, tus apuntes, las políticas de tu empresa) que nunca vio en su entrenamiento — sin gastar una fortuna reentrenándola.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Imaginá un estudiante brillante que rinde un examen a libro abierto. No se aprendió tu manual de memoria, pero si le dejás abrir la página correcta justo antes de contestar, responde perfecto. <strong>RAG es exactamente eso:</strong> cuando hacés una pregunta, el sistema busca el fragmento de tus documentos que responde, se lo "pone en el pupitre" a la IA, y ella contesta con esa página a la vista.</p>
+              </div>
+
+              <h4>El problema y la solución</h4>
+              <p>
+                El modelo no conoce tus documentos privados — no estaban en su entrenamiento. La tentación es "reentrenarlo",
+                pero eso es caro, lento y raramente necesario. <strong>RAG</strong> (Retrieval-Augmented Generation, generación
+                aumentada por recuperación) hace algo mucho más simple: cuando llega una pregunta, <strong>busca</strong> los
+                fragmentos relevantes de tus documentos y se los <strong>pega en el contexto</strong> junto a la pregunta.
+                El modelo responde usando esa información que le acabás de dar.
+              </p>
+              <div class="code"><span class="c"># El flujo RAG</span>
+Pregunta del usuario: <span class="k">"¿Cuál es la política de devoluciones?"</span>
+1. Buscar en TUS documentos los trozos más parecidos a la pregunta
+2. Encontrás el párrafo de la política de devoluciones
+3. Armás el prompt: <span class="k">"Usando este texto: [párrafo]. Respondé: ¿cuál es la política?"</span>
+4. El modelo responde basándose en TU documento, no en lo que "recuerda"</div>
+              <p>
+                ¿Cómo busca "lo más parecido"? Con <strong>embeddings</strong>: cada trozo de texto se convierte en una lista de
+                números que captura su significado. Textos con significado parecido quedan "cerca". Así la búsqueda es
+                <em>semántica</em> (por sentido), no por palabras exactas. Esos números se guardan en una <strong>base de datos vectorial</strong>.
+              </p>
+
+              <div class="aud aud--dev">
+                <span class="aud__tag">◆ Para quien programa</span>
+                <p>El esqueleto de un RAG mínimo tiene dos partes: preparar el índice una vez, y buscar en cada pregunta. <code class="inline">embed()</code> llama a una API de <em>embeddings</em> que convierte texto en vectores:</p>
+                <div class="code-wrap">
+                  <span class="code-label">◆ Python · RAG en su forma más simple</span>
+                  <div class="code"><span class="c"># 1) Una sola vez: cortar los documentos y vectorizarlos</span>
+trozos = dividir_en_trozos(mis_documentos)
+indice = [(t, embed(t)) <span class="k">for</span> t <span class="k">in</span> trozos]
+
+<span class="c"># 2) En cada pregunta: buscar lo más parecido y pasárselo al modelo</span>
+<span class="k">def</span> <span class="k">responder</span>(pregunta):
+    top = mas_cercanos(embed(pregunta), indice, k=3)   <span class="c"># similitud de vectores</span>
+    contexto = <span class="s">"\n"</span>.join(t <span class="k">for</span> t, _ <span class="k">in</span> top)
+    <span class="k">return</span> client.messages.create(
+        model=<span class="s">"claude-sonnet-5"</span>, max_tokens=500,
+        messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>,
+                   <span class="s">"content"</span>: <span class="s">f"Usando este texto:\n{contexto}\n\nRespondé: {pregunta}"</span>}],
+    ).content[0].text</div>
+                </div>
+                <p>En producción reemplazás la lista por una base vectorial (pgvector, Pinecone, etc.), pero la lógica es esta. RAG es más simple de lo que suena.</p>
+              </div>
+
+              <div class="note note--tip">
+                <strong class="note__t">Prompting vs. RAG vs. fine-tuning</strong>
+                <p>Regla práctica: empezá siempre por <strong>prompting</strong>. Si el problema es "no conoce mis datos", usá <strong>RAG</strong>. El <strong>fine-tuning</strong> (reentrenar) es el último recurso — caro y para casos muy específicos de estilo/formato a gran escala. El 90% se resuelve sin tocar el modelo.</p>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">RAG es más simple de lo que suena. Comprobalo.</p>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · RAG a mano</div>
+                    <p>Simulá RAG sin código: pegá en el chat un documento tuyo (un apunte, un manual) y hacé preguntas sobre él. ¿Qué acabás de hacer?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Hiciste RAG manualmente: le diste el "documento recuperado" en el contexto y respondió sobre él. Un sistema RAG real solo automatiza el paso de <em>encontrar</em> el trozo correcto entre miles de documentos. El principio es idéntico.</p></div>
+                </div>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Cuándo NO usar RAG</div>
+                    <p>Querés que la IA responda siempre con un tono específico de tu marca. ¿RAG, fine-tuning o prompting?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Eso es <strong>prompting</strong> (o a lo sumo fine-tuning si es a gran escala): es un tema de <em>estilo</em>, no de <em>conocimiento</em>. RAG es para cuando falta información, no para cambiar cómo suena. Elegir la técnica correcta según el problema es el criterio que importa.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m12" /> Marcar módulo 12 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FASE 4 ================= -->
+      <section class="phase reveal-up" id="fase4" style="--accent:var(--c-violet)">
+        <p class="phase__eyebrow">Fase 4</p>
+        <h3 class="phase__title">Extender la IA: MCP, Skills y Agentes</h3>
+        <p class="phase__desc">
+          Lo más nuevo y potente. Dejás de solo consumir IA y empezás a <em>extenderla</em>: conectarle herramientas,
+          enseñarle procedimientos y hacer que actúe sola. Acá están tus proyectos más ambiciosos.
+        </p>
+
+        <div class="modules">
+
+          <!-- M13 -->
+          <article class="module" id="m13" data-phase="4" data-search="mcp model context protocol servidor herramientas recursos conectar drive base datos estandar">
+            <button class="module__head" aria-expanded="false" aria-controls="m13-body">
+              <div class="module__row"><div class="module__num">13</div><span class="module__dur">2–3 semanas</span></div>
+              <div class="module__title">Crear un MCP (Model Context Protocol)</div>
+              <p class="module__desc">El "puerto USB" entre la IA y tus herramientas. Qué es, por qué existe y cómo armás tu propio servidor.</p>
+              <div class="module__tags"><span class="tag">MCP</span><span class="tag">servidor</span><span class="tag">integración</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m13-body">
+              <div class="lead-in">Requisito previo: entender tool use (módulo 11). MCP es tool use vuelto un estándar reutilizable.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para conectar la IA a tus herramientas y datos <em>una sola vez</em> y que sirva en cualquier app compatible (tu editor, tu chat, tu asistente), sin reprogramar la conexión en cada una.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Antes del USB, cada aparato traía su propio cable raro y nada era compatible con nada. El USB puso <strong>un enchufe estándar</strong> para todos. <strong>MCP es el USB entre la IA y tus cosas</strong>: escribís un "adaptador" una vez —para tu agenda, tus notas, tu base de datos— y cualquier IA que hable el estándar puede enchufarse y usarlo.</p>
+              </div>
+
+              <h4>Qué problema resuelve MCP</h4>
+              <p>
+                Con tool use conectás herramientas a <em>una</em> app. Pero si cada aplicación de IA (tu chat, tu editor, tu asistente)
+                tiene que reinventar cómo conectarse a tu Google Drive, tu base de datos o tu calendario, es un caos. <strong>MCP</strong>
+                es un <strong>estándar abierto</strong> que resuelve esto: escribís <em>una vez</em> un "servidor MCP" que expone tus
+                herramientas y datos, y <em>cualquier</em> aplicación compatible con MCP puede usarlo.
+              </p>
+              <div class="analogy">
+                <span class="ico">🔌</span>
+                <p><strong>Analogía:</strong> antes del USB, cada dispositivo tenía su conector propio. El USB estandarizó el enchufe:
+                un solo puerto para todo. MCP es el USB entre los modelos de IA y el mundo de tus datos y herramientas.</p>
+              </div>
+
+              <h4>Qué expone un servidor MCP</h4>
+              <ul class="ul">
+                <li><strong>Tools (herramientas):</strong> acciones que la IA puede pedir ejecutar (buscar en tu base, crear un evento).</li>
+                <li><strong>Resources (recursos):</strong> datos que la IA puede leer (un archivo, el contenido de una tabla).</li>
+                <li><strong>Prompts:</strong> plantillas de instrucciones reutilizables que la app puede ofrecer al usuario.</li>
+              </ul>
+
+              <div class="aud aud--dev">
+                <span class="aud__tag">◆ Para quien programa</span>
+                <p>Con el SDK oficial no implementás el protocolo a mano. Un servidor MCP mínimo en Python que expone una herramienta es literalmente esto:</p>
+                <div class="code-wrap">
+                  <span class="code-label">◆ Python · servidor MCP mínimo</span>
+                  <div class="code"><span class="c"># pip install mcp</span>
+<span class="k">from</span> mcp.server.fastmcp <span class="k">import</span> FastMCP
+
+mcp = FastMCP(<span class="s">"mis-tareas"</span>)
+
+<span class="k">@mcp.tool()</span>
+<span class="k">def</span> <span class="k">listar_tareas</span>() -> list[str]:
+    <span class="s">"""Devuelve las tareas pendientes del usuario."""</span>   <span class="c"># ← el modelo LEE esto</span>
+    <span class="k">return</span> [<span class="s">"Comprar pan"</span>, <span class="s">"Llamar al dentista"</span>]
+
+<span class="k">if</span> __name__ == <span class="s">"__main__"</span>:
+    mcp.run()</div>
+                </div>
+                <p>Registrás ese servidor en un cliente compatible (Claude Desktop, Claude Code…) y la IA ya puede pedir <code class="inline">listar_tareas()</code>. La <em>docstring</em> es la descripción que el modelo usa para decidir cuándo llamarla: escribila con cuidado.</p>
+              </div>
+
+              <div class="note note--key">
+                <strong class="note__t">La idea clave</strong>
+                <p>Un MCP no "es" una IA — es el <em>puente</em>. Vos programás qué herramientas y datos quedan del otro lado del puente; el modelo (en la app que sea) los usa a través del protocolo estándar. Lo escribís una vez, lo usás en todos lados.</p>
+              </div>
+
+              <div class="project">
+                <span class="project__badge">◆ Proyecto · Crear un MCP</span>
+                <h5>Tu primer servidor MCP</h5>
+                <p>Armá un servidor MCP mínimo que exponga una herramienta útil tuya y conectalo a un cliente compatible (por ejemplo, Claude Code o Claude Desktop).</p>
+                <ol>
+                  <li><strong>Elegí una herramienta simple:</strong> "listar mis tareas pendientes", "buscar en mis notas", "consultar el clima". Algo con un input claro y un output claro.</li>
+                  <li><strong>Usá un SDK oficial de MCP</strong> (hay para TypeScript y Python) para crear el servidor — no hace falta implementar el protocolo a mano.</li>
+                  <li><strong>Definí la herramienta:</strong> nombre, descripción (¡clave — el modelo la lee para decidir cuándo usarla!) y los parámetros que recibe.</li>
+                  <li><strong>Implementá la lógica real</strong> detrás de la herramienta (leer un archivo, llamar a una API).</li>
+                  <li><strong>Registrá el servidor en un cliente MCP</strong> y probá pidiéndole a la IA que use tu herramienta. Vela funcionar de punta a punta.</li>
+                </ol>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">El concepto antes que el código.</p>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · MCP vs tool use</div>
+                    <p>¿Cuál es la diferencia práctica entre definir una herramienta con tool use dentro de tu app y exponerla como un servidor MCP?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Tool use vive <em>dentro</em> de una app: solo esa app la usa. Un servidor MCP es <em>reutilizable</em>: cualquier cliente compatible con el estándar puede conectarse a la misma herramienta sin reescribirla. MCP es tool use estandarizado y compartible.</p></div>
+                </div>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · La descripción importa</div>
+                    <p>¿Por qué la descripción de una herramienta MCP es tan importante para que funcione bien?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Porque el modelo decide <em>cuándo</em> usar cada herramienta leyendo su descripción. Una descripción vaga hace que la use mal o no la use; una clara y precisa la hace acertar. Escribir buenas descripciones es prompting aplicado a herramientas.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m13" /> Marcar módulo 13 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- M14 -->
+          <article class="module" id="m14" data-phase="4" data-search="skills skill md frontmatter instrucciones procedimientos claude code ensenar reutilizable">
+            <button class="module__head" aria-expanded="false" aria-controls="m14-body">
+              <div class="module__row"><div class="module__num">14</div><span class="module__dur">1–2 semanas</span></div>
+              <div class="module__title">Crear skills: enseñarle procedimientos a la IA</div>
+              <p class="module__desc">Empaquetar tu conocimiento en instrucciones que la IA carga cuando las necesita. Como esta guía se construyó.</p>
+              <div class="module__tags"><span class="tag">skills</span><span class="tag">SKILL.md</span><span class="tag">reutilizable</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m14-body">
+              <div class="lead-in">Dato: las dos skills que instalaste al empezar (ui-ux-pro-max, impeccable) son exactamente esto. Ahora vas a crear la tuya.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para no re-explicarle a la IA tu forma de hacer las cosas cada vez. Lo escribís una vez y la IA lo aplica sola cuando corresponde, siempre igual de bien.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Pensá en el manual de "cómo hacemos las cosas acá" que le dejás a un empleado nuevo muy capaz. No le explicás de cero cada tarea: le dejás el instructivo, y él lo sigue cuando la situación lo pide. <strong>Una skill es ese instructivo, pero para la IA.</strong></p>
+              </div>
+
+              <h4>Qué es una skill</h4>
+              <p>
+                Una <strong>skill</strong> es un paquete de instrucciones — típicamente un archivo <code class="inline">SKILL.md</code> — que le enseña
+                a la IA <em>cómo</em> hacer una tarea de una forma específica y repetible. En vez de re-explicarle tu proceso cada vez,
+                lo escribís una vez y la IA lo <strong>carga automáticamente</strong> cuando detecta que la tarea aplica.
+              </p>
+              <p>La estructura mínima es un frontmatter con nombre y descripción, y el cuerpo con las instrucciones:</p>
+              <div class="code"><span class="c">---</span>
+name: revisar-pull-request
+description: <span class="k">Usar cuando haya que revisar un PR. Checklist de seguridad,
+             tests y estilo antes de aprobar.</span>
+<span class="c">---</span>
+
+<span class="c"># Cómo reviso un PR</span>
+1. Verificá que haya tests para el cambio nuevo
+2. Revisá manejo de errores y casos borde
+3. Confirmá que no se expongan secretos ni datos sensibles
+4. ...</div>
+              <div class="analogy">
+                <span class="ico">📋</span>
+                <p><strong>Analogía:</strong> una skill es un <em>procedimiento operativo</em> escrito para un empleado nuevo brillante.
+                No le explicás de cero cada vez: le dejás el instructivo, y él lo sigue cuando la situación lo pide.</p>
+              </div>
+
+              <div class="note note--key">
+                <strong class="note__t">La descripción es el disparador</strong>
+                <p>Igual que en MCP, la <code class="inline">description</code> es lo que la IA lee para decidir <em>cuándo</em> activar la skill. Si está bien escrita, la skill se usa en el momento justo. Es la parte más importante del archivo.</p>
+              </div>
+
+              <div class="project">
+                <span class="project__badge">◆ Proyecto · Crear una skill</span>
+                <h5>Empaquetá tu propio procedimiento</h5>
+                <p>Tomá algo que hacés seguido con la IA y convertilo en una skill reutilizable.</p>
+                <ol>
+                  <li><strong>Identificá un procedimiento repetible tuyo:</strong> "cómo escribo un commit", "cómo estructuro un componente", "cómo reviso un texto".</li>
+                  <li><strong>Escribí el <code class="inline">SKILL.md</code>:</strong> frontmatter con <code class="inline">name</code> y una <code class="inline">description</code> precisa que diga <em>cuándo</em> aplicarla.</li>
+                  <li><strong>En el cuerpo, documentá los pasos</strong> como se los explicarías a alguien nuevo: claro, concreto, con ejemplos.</li>
+                  <li><strong>Instalala/colocala</strong> donde tu herramienta las lea y probá que se active sola en la situación correcta.</li>
+                  <li><strong>Iterá:</strong> si no se activa cuando debería, mejorá la descripción. Si hace algo mal, afiná los pasos.</li>
+                </ol>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Skills vs. las otras formas de guiar a la IA.</p>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Cuándo usar una skill</div>
+                    <p>¿Cuál es la diferencia entre poner una instrucción en el prompt cada vez y crear una skill?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>El prompt es de una sola vez; la skill es <em>persistente y automática</em>. Si un procedimiento lo repetís muchas veces, encapsularlo en una skill te ahorra reexplicarlo y garantiza consistencia. Para algo puntual, alcanza con el prompt.</p></div>
+                </div>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Análisis</div>
+                    <p>Abrí el <code class="inline">SKILL.md</code> de una de las skills que instalaste al inicio de esta guía. ¿Qué tiene la descripción y cómo están organizadas las instrucciones?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver qué observar</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Vas a ver una descripción que enumera <em>cuándo</em> aplicarla (los disparadores), y un cuerpo con pasos, tablas y ejemplos muy concretos. Aprender de skills bien hechas es la mejor forma de escribir las tuyas.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m14" /> Marcar módulo 14 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- M15 -->
+          <article class="module" id="m15" data-phase="4" data-search="agentes agente loop objetivo herramientas autonomo ciclo actuar decidir subagente">
+            <button class="module__head" aria-expanded="false" aria-controls="m15-body">
+              <div class="module__row"><div class="module__num">15</div><span class="module__dur">3 semanas</span></div>
+              <div class="module__title">Crear agentes: IA que actúa sola</div>
+              <p class="module__desc">Un LLM con herramientas, un objetivo y un bucle. Cómo funciona, cómo se construye y cómo se le ponen límites.</p>
+              <div class="module__tags"><span class="tag">agentes</span><span class="tag">loop</span><span class="tag">autonomía</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m15-body">
+              <div class="lead-in">Requisito previo: tool use (módulo 11). Un agente es tool use dentro de un bucle con un objetivo.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para que la IA resuelva tareas de varios pasos sola —buscar, decidir, ejecutar, corregir— en vez de que la guíes de la mano en cada paso.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>La diferencia entre un asistente normal y un agente es como pedir "dame la harina" versus decir "hacé la torta". Al agente le das el <strong>objetivo final</strong> y un conjunto de herramientas, y él decide los pasos: qué hacer primero, qué hacer si algo falla, cuándo terminó. Vos ponés el rumbo; él maneja el viaje. Justamente por eso hay que ponerle límites.</p>
+              </div>
+
+              <h4>Qué es un agente (de verdad, sin humo)</h4>
+              <p>
+                Un <strong>agente</strong> es un LLM al que le das tres cosas: un <strong>objetivo</strong>, un conjunto de
+                <strong>herramientas</strong> (tool use) y un <strong>bucle</strong>. El modelo mira el objetivo, decide qué herramienta
+                usar, ve el resultado, decide el siguiente paso, y así hasta cumplir la meta. No ejecuta un guion fijo: <em>decide sobre la marcha</em>.
+              </p>
+              <div class="code"><span class="c"># El bucle de un agente</span>
+objetivo = <span class="k">"Encontrá el archivo más grande del proyecto y resumilo"</span>
+mientras (no esté cumplido el objetivo):
+    accion = modelo.decidir_siguiente_paso(objetivo, historial)
+    resultado = ejecutar(accion)        <span class="c"># listar archivos, leer, etc.</span>
+    historial.agregar(accion, resultado)
+devolver respuesta_final</div>
+
+              <div class="aud aud--dev">
+                <span class="aud__tag">◆ Para quien programa</span>
+                <p>Ese bucle, con la API real y tool use, es sorprendentemente corto. La "inteligencia" del agente vive en el modelo; tu código solo orquesta el ciclo y ejecuta las herramientas:</p>
+                <div class="code-wrap">
+                  <span class="code-label">◆ Python · el bucle de un agente</span>
+                  <div class="code">mensajes = [{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: objetivo}]
+
+<span class="k">for</span> _ <span class="k">in</span> range(10):                 <span class="c"># límite duro de pasos (¡nunca infinito!)</span>
+    resp = client.messages.create(
+        model=<span class="s">"claude-sonnet-5"</span>, max_tokens=1000,
+        tools=tools, messages=mensajes,
+    )
+    mensajes.append({<span class="s">"role"</span>: <span class="s">"assistant"</span>, <span class="s">"content"</span>: resp.content})
+
+    <span class="k">if</span> resp.stop_reason != <span class="s">"tool_use"</span>:
+        <span class="k">break</span>                         <span class="c"># terminó: ya no pide herramientas</span>
+
+    resultados = ejecutar_tools(resp.content)   <span class="c"># TU código ejecuta lo pedido</span>
+    mensajes.append({<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: resultados})</div>
+                </div>
+                <p>Todo lo demás —planes, memoria, subagentes— son variaciones sobre este esqueleto. Empezá por entender este bucle y el resto se vuelve claro.</p>
+              </div>
+
+              <p>
+                Claude Code, que quizás instalaste, es un agente: recibe un objetivo tuyo, y solo decide leer archivos, editar,
+                correr tests y repetir hasta terminar. Vos das la dirección; el agente ejecuta los pasos.
+              </p>
+
+              <div class="note note--warn">
+                <strong class="note__t">El poder trae responsabilidad</strong>
+                <p>Un agente que actúa solo puede equivocarse solo. Por eso se les ponen <strong>límites</strong>: cuántos pasos puede dar, qué herramientas puede usar, y qué acciones requieren tu confirmación (borrar, gastar dinero, mandar algo al mundo). Autonomía sin límites es un problema, no una feature.</p>
+              </div>
+
+              <div class="project">
+                <span class="project__badge">◆ Proyecto · Crear un agente</span>
+                <h5>Tu primer agente con bucle</h5>
+                <p>Construí un agente simple que combine varias herramientas para cumplir un objetivo de varios pasos.</p>
+                <ol>
+                  <li><strong>Definí un objetivo de 2–3 pasos:</strong> ej. "buscá los archivos <code class="inline">.txt</code> de una carpeta, contá las palabras de cada uno y decime cuál es el más largo".</li>
+                  <li><strong>Dale 2–3 herramientas</strong> con tool use: <code class="inline">listar_archivos()</code>, <code class="inline">leer_archivo(nombre)</code>, <code class="inline">contar_palabras(texto)</code>.</li>
+                  <li><strong>Armá el bucle:</strong> pedir la siguiente acción → ejecutarla → devolver el resultado → repetir. Guardá el historial en el contexto.</li>
+                  <li><strong>Ponele un límite duro de pasos</strong> (ej. máximo 10) para que nunca quede en un bucle infinito.</li>
+                  <li><strong>Observá cómo razona:</strong> imprimí cada decisión. Ver al agente "pensar" es la mejor forma de entenderlo y depurarlo.</li>
+                </ol>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">Distinguir un agente de un script y de un chat.</p>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Agente vs. script</div>
+                    <p>¿En qué se diferencia un agente de un script común que ejecuta pasos en orden?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Un script sigue un orden <em>fijo</em> que vos programaste. Un agente <em>decide</em> los pasos según lo que va encontrando: si un archivo está vacío, prueba otro; si algo falla, replantea. Esa capacidad de decidir sobre la marcha es lo que lo hace un agente, y también lo que lo hace impredecible — de ahí los límites.</p></div>
+                </div>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Seguridad</div>
+                    <p>Vas a darle a un agente una herramienta <code class="inline">borrar_archivo()</code>. ¿Qué salvaguarda pondrías?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Pedir <strong>confirmación humana</strong> antes de cada borrado (o limitar a una carpeta segura, o mover a una papelera en vez de borrar). Las acciones irreversibles nunca deberían ejecutarse sin un chequeo. Diseñar estos límites es parte central de construir agentes.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m15" /> Marcar módulo 15 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FASE 5 ================= -->
+      <section class="phase reveal-up" id="fase5" style="--accent:var(--c-green)">
+        <p class="phase__eyebrow">Fase 5</p>
+        <h3 class="phase__title">Criterio, costos e integración</h3>
+        <p class="phase__desc">
+          Saber construir no alcanza: hay que hacerlo con criterio. Costos, límites, ética y un proyecto que junte todo lo aprendido.
+        </p>
+
+        <div class="modules">
+
+          <!-- M16 -->
+          <article class="module" id="m16" data-phase="5" data-search="costos etica limites privacidad sesgo alucinacion proyecto integrador capstone responsabilidad">
+            <button class="module__head" aria-expanded="false" aria-controls="m16-body">
+              <div class="module__row"><div class="module__num">16</div><span class="module__dur">2–3 semanas</span></div>
+              <div class="module__title">Costos, ética, límites y proyecto integrador</div>
+              <p class="module__desc">Lo que separa a un aficionado de un profesional: usar IA con conciencia de costo, riesgo y responsabilidad.</p>
+              <div class="module__tags"><span class="tag">costos</span><span class="tag">ética</span><span class="tag">capstone</span>
+                <span class="module__chevron"><span class="lbl">Ver lección</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></div>
+            </button>
+            <div class="module__body" id="m16-body">
+              <div class="lead-in">Construir con IA sin pensar en costo, privacidad y riesgo es como manejar rápido sin frenos.</div>
+
+              <div class="why"><span class="ico">🎯</span><p><strong>¿Para qué te sirve?</strong> Para usar y construir con IA de forma responsable y sostenible — sin gastos que se disparan, sin filtrar datos que no debías, y sin delegar decisiones que son tuyas.</p></div>
+
+              <div class="aud aud--all">
+                <span class="aud__tag">● Para todos</span>
+                <p>Tener una herramienta potente no te libera de la responsabilidad de usarla bien. Vale igual si programás o no: <strong>no le mandes a la IA datos privados de otras personas</strong> (los de tu trabajo, los de tus clientes), <strong>no tomes decisiones importantes solo porque "lo dijo la IA"</strong>, y recordá que si algo sale mal, la responsabilidad es de quien la usó — vos. La IA sugiere; vos decidís y firmás.</p>
+              </div>
+
+              <h4>Las cuatro dimensiones del criterio</h4>
+              <ul class="ul">
+                <li><strong>Costo:</strong> cada llamada a la API cuesta (se paga por tokens). Una app descuidada puede gastar mucho. Medí, poné límites, y usá modelos más chicos donde alcance.</li>
+                <li><strong>Privacidad:</strong> ¿qué datos mandás al modelo? Nunca envíes secretos, datos personales sensibles o información que no debería salir de tu organización sin autorización.</li>
+                <li><strong>Sesgo y límites:</strong> el modelo aprendió de internet, con sus sesgos. Puede reproducir estereotipos o equivocarse en temas delicados. No es neutral ni infalible.</li>
+                <li><strong>Responsabilidad:</strong> si tu app da un consejo malo, la responsabilidad es tuya, no del modelo. Vos firmás. Diseñá con eso en mente.</li>
+              </ul>
+
+              <div class="note note--key">
+                <strong class="note__t">La frase que resume todo el plan</strong>
+                <p>La IA no te reemplaza: te <em>amplifica</em>. Amplifica lo que sabés y también lo que no sabés. El que entiende los fundamentos vuela; el que solo copia y pega se estrella en el primer borde. Vos dirigís. Siempre.</p>
+              </div>
+
+              <div class="project">
+                <span class="project__badge">◆ Proyecto final · Capstone</span>
+                <h5>Juntá todo en algo tuyo</h5>
+                <p>Construí un proyecto que integre lo aprendido y que resuelva un problema <em>real</em> tuyo. Chico y terminado vale más que grande y a medias.</p>
+                <ol>
+                  <li><strong>Elegí un problema propio</strong> que te importe resolver (organizar tus notas, un asistente para tu trabajo, una herramienta para tu emprendimiento).</li>
+                  <li><strong>Combiná al menos dos cosas de la Fase 3/4:</strong> API + tool use, o RAG sobre tus datos, o un MCP con tus herramientas, o un agente con un objetivo.</li>
+                  <li><strong>Aplicá el criterio de este módulo:</strong> controlá el costo, cuidá la privacidad, verificá las salidas importantes.</li>
+                  <li><strong>Terminalo.</strong> Que funcione de punta a punta, aunque sea simple. Un proyecto terminado es tu verdadero diploma.</li>
+                  <li><strong>Escribí qué aprendiste</strong> y qué harías distinto. Enseñar lo que aprendiste es la prueba final de que lo entendiste.</li>
+                </ol>
+              </div>
+
+              <div class="exercises">
+                <div class="exercises__h"><span class="badge">Ejercicios</span> Probá que entendiste</div>
+                <p class="exercises__sub">El criterio también se practica.</p>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 1 · Costo</div>
+                    <p>Tu app procesa documentos enteros en cada consulta y el costo se disparó. ¿Qué dos cosas revisarías primero?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>(1) ¿Estás mandando <em>todo</em> el documento cuando podrías mandar solo el trozo relevante (RAG)? (2) ¿Estás usando un modelo caro donde uno más chico alcanzaría? Reducir tokens y elegir el modelo justo son las dos palancas principales de costo.</p></div>
+                </div>
+                <div class="ex">
+                  <div class="ex__q"><div class="ex__tagline">Ejercicio 2 · Privacidad</div>
+                    <p>Un compañero quiere mandar la base de datos de clientes al chat para "que la analice". ¿Qué le decís?</p></div>
+                  <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+                  <div class="ex__a"><p>Alto ahí. Datos personales de terceros no se mandan a un servicio externo sin base legal, consentimiento y una política clara de tratamiento. Primero anonimizar o trabajar con datos de prueba; y revisar las condiciones del proveedor. La comodidad nunca justifica exponer datos ajenos.</p></div>
+                </div>
+              </div>
+
+              <div class="complete">
+                <label><input type="checkbox" class="check" data-check="m16" /> Marcar módulo 16 como completado</label>
+                <span class="done-msg">¡Completado! ✓</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+
+      </div><!-- /#phases -->
+
+      <div class="empty" id="empty">
+        <p>No hay módulos que coincidan con tu búsqueda.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="foot">
+    Ruta IA · Plan autodidacta · Tu progreso se guarda en este navegador (localStorage). Nada se envía a ningún lado.
+  </footer>
+
+  <div class="scrim" id="scrim"></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir índice">☰</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
