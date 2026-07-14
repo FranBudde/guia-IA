@@ -63,6 +63,28 @@
     window.print();
   });
 
+  // ---------- Tema claro / oscuro (efecto View Transitions) ----------
+  // El tema inicial ya lo fija un script inline en <head> para evitar el parpadeo.
+  const THEME_KEY = "ruta-ia-theme";
+  const themeToggle = $("#themeToggle");
+  const root = document.documentElement;
+  const syncThemeBtn = () =>
+    themeToggle?.setAttribute("aria-pressed", String(root.classList.contains("dark")));
+
+  function switchTheme() {
+    const isDark = root.classList.toggle("dark");
+    try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch {}
+    syncThemeBtn();
+  }
+
+  themeToggle?.addEventListener("click", () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Si el navegador no soporta View Transitions o el usuario pidió menos movimiento, cambia sin efecto.
+    if (!document.startViewTransition || reduce) { switchTheme(); return; }
+    document.startViewTransition(switchTheme);
+  });
+  syncThemeBtn();
+
   // ---------- Acordeón de módulos ----------
   function openModule(m, open) {
     const head = $(".module__head", m);

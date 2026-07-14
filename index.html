@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plan autodidacta de IA · De usuario a arquitecto</title>
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Evita el parpadeo: fija el tema antes de pintar
+    (function () {
+      try {
+        var t = localStorage.getItem("ruta-ia-theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -16,6 +27,10 @@
         <h1 class="topbar__title">De usar la IA a dirigirla (y construir con ella)</h1>
       </div>
       <div class="topbar__actions">
+        <button class="btn btn--ghost btn--icon" id="themeToggle" type="button" aria-pressed="false" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+          <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
         <button class="btn btn--ghost" id="printBtn" title="Imprimir / guardar como PDF">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
           <span>PDF</span>
@@ -91,6 +106,8 @@
         <a class="toc__link" href="#m15"><span class="toc__n">15</span><span class="toc__t">Crear agentes</span></a>
         <span class="toc__phase">Fase 5 · Criterio</span>
         <a class="toc__link" href="#m16"><span class="toc__n">16</span><span class="toc__t">Costos, ética y cierre</span></a>
+        <span class="toc__phase">Evaluación</span>
+        <a class="toc__link toc__link--eval" href="#evaluacion"><span class="toc__n">★</span><span class="toc__t">Ejercicios integradores</span></a>
       </nav>
     </aside>
 
@@ -1542,6 +1559,266 @@ devolver respuesta_final</div>
 
 
       </div><!-- /#phases -->
+
+      <!-- ============ EVALUACIÓN INTEGRADORA ============ -->
+      <section class="evaluation reveal-up" id="evaluacion">
+        <p class="evaluation__eyebrow">Evaluación integradora</p>
+        <h3 class="evaluation__title">Poné a prueba todo lo que aprendiste</h3>
+        <p class="evaluation__desc">
+          Los ejercicios de cada módulo miden un tema por vez. Esto es distinto: va de lo más básico a lo más avanzado y cruza temas, para ver de verdad si entendiste. No es un examen con nota — es autoevaluación honesta.
+        </p>
+
+        <div class="note note--key">
+          <strong class="note__t">Cómo usar esta sección</strong>
+          <p>Resolvé cada ejercicio <em>antes</em> de abrir la respuesta. Si te trabás, no está mal: cada ejercicio te dice a qué módulo pertenece. Ahí está tu próximo repaso. Los ◆ marcados <strong>Para quien programa</strong> son opcionales si no programás — saltealos sin culpa.</p>
+        </div>
+
+        <!-- NIVEL 1 -->
+        <div class="level" style="--lvl:var(--c-green)">
+          <div class="level__head">
+            <span class="level__badge">Nivel 1</span>
+            <div>
+              <h4 class="level__title">Fundamentos — ¿entendés qué es y qué no es una IA?</h4>
+              <p class="level__sub">Cubre los módulos 1–2. Si trabás acá, volvé a la Fase 0 antes de seguir.</p>
+            </div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--b">Básico</span><span class="chip chip--mod">Módulo 1</span><span class="chip chip--all">● Para todos</span></div>
+              <p>Un amigo te dice: "la IA busca la respuesta en internet y te la trae". ¿En qué se equivoca?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>No busca ni recupera: <strong>genera</strong> la continuación más probable palabra por palabra, según lo que aprendió durante su entrenamiento. No hay una "base de respuestas" que consulta. Por eso puede sonar segura y estar equivocada, y por eso la misma pregunta dos veces puede dar respuestas distintas.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--b">Básico</span><span class="chip chip--mod">Módulo 2</span><span class="chip chip--all">● Para todos</span></div>
+              <p>Definí con tus palabras, en una frase cada uno: <strong>token</strong>, <strong>ventana de contexto</strong> y <strong>temperatura</strong>.</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p><strong>Token:</strong> el pedacito en que el modelo parte el texto (≈ ¾ de palabra). <strong>Ventana de contexto:</strong> cuánto texto puede "tener en mente" a la vez (lo que entra más lo que responde). <strong>Temperatura:</strong> cuánto arriesga — baja = respuestas estables y predecibles; alta = más creativas y variables.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--i">Intermedio</span><span class="chip chip--mod">Módulos 1–2</span><span class="chip chip--all">● Para todos</span></div>
+              <p>Vas a pedirle dos cosas: (a) ideas originales para el nombre de una marca, y (b) extraer los datos de una factura sin inventar nada. ¿Qué temperatura conviene en cada caso y por qué?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>Nombres → <strong>temperatura alta</strong>: querés variedad y creatividad, no la opción más obvia. Extraer datos de una factura → <strong>temperatura baja (o 0)</strong>: querés fidelidad y cero invención; cualquier "creatividad" ahí es un error. Regla: creatividad ↑ temperatura; exactitud ↓ temperatura.</p></div>
+          </div>
+        </div>
+
+        <!-- NIVEL 2 -->
+        <div class="level" style="--lvl:var(--c-blue)">
+          <div class="level__head">
+            <span class="level__badge">Nivel 2</span>
+            <div>
+              <h4 class="level__title">Prompting y criterio — ¿sabés dirigir y verificar?</h4>
+              <p class="level__sub">Cubre los módulos 3–6. Acá se nota la diferencia entre pedir y dirigir.</p>
+            </div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--b">Básico</span><span class="chip chip--mod">Módulo 3</span><span class="chip chip--all">● Para todos</span></div>
+              <p>Mejorá este prompt aplicando <strong>rol + contexto + tarea + formato</strong>: <em>"escribime algo sobre el cambio climático"</em>.</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>Ejemplo: <em>"Actuá como divulgador científico (rol). Escribo para adolescentes de secundaria que no saben del tema (contexto). Explicá qué es el cambio climático y sus 3 causas principales (tarea). Máximo 200 palabras, lenguaje simple y con una analogía cotidiana (formato)."</em> Lo que importa: pasaste de una frase suelta a una instrucción con las cuatro piezas.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--i">Intermedio</span><span class="chip chip--mod">Módulo 4</span><span class="chip chip--all">● Para todos</span></div>
+              <p>Tenés que planificar un viaje de 10 días con presupuesto ajustado. En vez de pedir todo de una, ¿cómo descomponés la tarea para dirigir mejor a la IA?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>La partís en pasos y verificás cada uno: (1) destinos posibles según el presupuesto, (2) elegido uno, itinerario día por día, (3) costo estimado por rubro, (4) ajuste si se pasa. Pedirle que <strong>muestre su razonamiento</strong> (chain of thought) en el paso de costos ayuda a cazar errores. Descomponer da más control y menos alucinación que un pedido gigante.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--i">Intermedio</span><span class="chip chip--mod">Módulo 5</span><span class="chip chip--all">● Para todos</span></div>
+              <p>La IA te da 3 estadísticas con fuentes de aspecto oficial para un informe. ¿Qué hacés antes de usarlas?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver qué observar</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>No las uses tal cual. Verificá: (a) ¿la fuente existe y realmente dice eso? — los LLM inventan citas creíbles; (b) buscá el dato en la fuente primaria; (c) si no lo podés confirmar, no va. Regla: cuanto más importante la afirmación, más dura la verificación. La IA propone; vos confirmás.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--a">Avanzado</span><span class="chip chip--mod">Módulo 6</span><span class="chip chip--all">● Para todos</span></div>
+              <p>Una conversación larga empezó a contradecirse y a "olvidar" cosas que dijiste al principio. ¿Por qué pasa y qué hacés?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>Se llenó la <strong>ventana de contexto</strong>: lo más viejo se "cae" o pierde peso. Soluciones: (1) pedí un resumen de lo acordado y arrancá un chat nuevo usando ese resumen como base; (2) mantené los datos clave en un mensaje fijo; (3) no metas ruido irrelevante. Gestionar el contexto es administrar la memoria de la IA a tu favor.</p></div>
+          </div>
+        </div>
+
+        <!-- NIVEL 3 -->
+        <div class="level" style="--lvl:var(--c-amber)">
+          <div class="level__head">
+            <span class="level__badge">Nivel 3</span>
+            <div>
+              <h4 class="level__title">IA para desarrolladores — dirigir la IA en código</h4>
+              <p class="level__sub">Cubre los módulos 7–9. Los ◆ son para quien programa.</p>
+            </div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--i">Intermedio</span><span class="chip chip--mod">Módulo 7</span><span class="chip chip--all">● Para todos</span></div>
+              <p>Querés dos cosas distintas: autocompletado inline mientras escribís código, y que la IA haga un cambio en varios archivos desde la terminal. ¿Qué tipo de herramienta usás en cada caso?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>Autocompletado inline → un asistente integrado al editor (tipo Copilot/Cursor). Cambio multi-archivo dirigido desde la terminal → un <strong>agente de código</strong> (tipo Claude Code). No hay "una herramienta para todo": elegís según la tarea. Elegir bien es la mitad del trabajo.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--a">Avanzado</span><span class="chip chip--mod">Módulo 8</span><span class="chip chip--dev">◆ Para quien programa</span></div>
+              <p>Le pedís "mejorá mi función" y te reescribe medio archivo rompiendo cosas. ¿Cómo lo pedís bien y cómo lo revisás?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p><strong>Pedido acotado:</strong> pasale el fragmento exacto, el objetivo concreto ("reducí la complejidad de esta función sin cambiar su firma ni su comportamiento") y las restricciones ("no toques otras funciones"). <strong>Revisión:</strong> leé el diff línea por línea, corré los tests, y no aceptes nada que no entiendas. Sos el senior que revisa a un junior rapidísimo pero sin criterio propio.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--a">Avanzado</span><span class="chip chip--mod">Módulo 9</span><span class="chip chip--dev">◆ Para quien programa</span></div>
+              <p>Diseñá un workflow donde la IA clasifique y etiquete automáticamente los issues nuevos de un repositorio. Enumerá los pasos.</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver qué observar</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>Una buena respuesta define: (1) <strong>disparador</strong> (webhook o cron al llegar un issue), (2) <strong>entrada</strong> (título + cuerpo), (3) <strong>prompt</strong> con criterios de clasificación y etiquetas válidas, (4) <strong>salida estructurada</strong> (JSON con etiqueta y prioridad), (5) <strong>acción</strong> (aplicar labels vía API), (6) <strong>límite/verificación</strong> (revisar a mano los casos de baja confianza). El punto: la IA es <em>un paso</em> del pipeline, no todo el pipeline.</p></div>
+          </div>
+        </div>
+
+        <!-- NIVEL 4 -->
+        <div class="level" style="--lvl:var(--c-violet)">
+          <div class="level__head">
+            <span class="level__badge">Nivel 4</span>
+            <div>
+              <h4 class="level__title">Construir con la API — mensajes, herramientas y datos</h4>
+              <p class="level__sub">Cubre los módulos 10–12. Acá empezás a construir de verdad.</p>
+            </div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--i">Intermedio</span><span class="chip chip--mod">Módulo 10</span><span class="chip chip--dev">◆ Para quien programa</span></div>
+              <p>Explicá para qué sirve cada rol en una llamada a la API — <strong>system</strong>, <strong>user</strong>, <strong>assistant</strong> — y por qué no alcanza con mandar solo el texto del usuario.</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p><strong>system:</strong> las reglas e identidad persistentes (quién es y cómo se comporta). <strong>user:</strong> lo que pide la persona. <strong>assistant:</strong> las respuestas previas del modelo, para dar continuidad. No alcanza con el texto del usuario porque el modelo <strong>no tiene memoria entre llamadas</strong>: vos reconstruís la conversación mandando el historial en cada request.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--a">Avanzado</span><span class="chip chip--mod">Módulo 11</span><span class="chip chip--dev">◆ Para quien programa</span></div>
+              <p>Tu modelo tiene que responder "¿qué clima hace ahora en Madrid?". ¿Por qué acá conviene <strong>tool use</strong> y cómo es el flujo?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>El modelo no sabe el clima actual (no estaba en su entrenamiento y cambia todo el tiempo): necesita una herramienta. Flujo: (1) le declarás una tool <code>get_weather(ciudad)</code>; (2) el modelo, en vez de inventar, responde "quiero llamar get_weather(Madrid)"; (3) tu código ejecuta la API real; (4) le devolvés el resultado; (5) el modelo redacta la respuesta final con el dato real. Tool use = darle manos para tocar el mundo, no solo hablar.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--a">Avanzado</span><span class="chip chip--mod">Módulo 12</span><span class="chip chip--dev">◆ Para quien programa</span></div>
+              <p>Querés un asistente que responda preguntas sobre los 500 documentos internos de tu empresa. ¿<strong>RAG</strong>, meter todo en el contexto, o reentrenar el modelo? Justificá.</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p><strong>RAG.</strong> Meter 500 documentos en cada prompt no entra en la ventana (y sería carísimo en tokens). Reentrenar es caro, lento y hay que rehacerlo cada vez que cambia un documento. Con RAG indexás los docs y, en cada pregunta, recuperás solo los trozos relevantes y se los pasás al modelo: datos frescos, costo bajo, sin reentrenar. Regla: conocimiento que cambia → RAG, no fine-tuning.</p></div>
+          </div>
+        </div>
+
+        <!-- NIVEL 5 -->
+        <div class="level" style="--lvl:var(--c-red)">
+          <div class="level__head">
+            <span class="level__badge">Nivel 5</span>
+            <div>
+              <h4 class="level__title">Extender la IA y criterio — MCP, skills, agentes y responsabilidad</h4>
+              <p class="level__sub">Cubre los módulos 13–16. Lo más avanzado, y lo que separa a un profesional.</p>
+            </div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--a">Avanzado</span><span class="chip chip--mod">Módulo 13</span><span class="chip chip--dev">◆ Para quien programa</span></div>
+              <p>¿Qué problema resuelve un <strong>MCP</strong> y cuándo tiene sentido crear uno propio?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>Un MCP es un <strong>estándar para conectar la IA con herramientas y datos externos</strong> de forma reutilizable, sin cablear la integración a mano en cada app. Conviene crear uno cuando querés exponer <em>tus</em> herramientas o datos (tu base, tu API interna, tu sistema) a cualquier cliente de IA compatible una sola vez, en vez de reimplementar la conexión en cada asistente.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--i">Intermedio</span><span class="chip chip--mod">Módulo 14</span><span class="chip chip--dev">◆ Para quien programa</span></div>
+              <p>¿Cuándo conviene crear una <strong>skill</strong> y cuándo alcanza con un buen prompt?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>Un prompt sirve para algo puntual, de una vez. Una skill <strong>empaqueta un procedimiento repetible</strong> (instrucciones + pasos + criterios) que querés que la IA aplique de forma consistente cada vez que aparece cierto tipo de tarea. Señal clara: si te encontrás pegando el mismo prompt largo una y otra vez, es candidato a skill.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--a">Avanzado</span><span class="chip chip--mod">Módulo 15</span><span class="chip chip--all">● Para todos</span></div>
+              <p>¿Cuál es la diferencia real entre un <strong>chatbot</strong> y un <strong>agente</strong>? Dá un ejemplo de cada uno.</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>Un chatbot responde y espera; vos dirigís cada paso. Un agente tiene un <strong>objetivo</strong> y actúa en bucle: decide, usa herramientas, observa el resultado y sigue hasta cumplirlo. Ej. chatbot: "¿cómo ordeno mi bandeja de entrada?". Ej. agente: "ordená mi bandeja" → lee, clasifica, archiva y te reporta. Más autonomía = más potencia, y más necesidad de límites y supervisión.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--i">Intermedio</span><span class="chip chip--mod">Módulo 16</span><span class="chip chip--all">● Para todos</span></div>
+              <p>Tu app de IA funciona, pero el costo mensual se triplicó. Nombrá tres palancas para bajarlo sin romper la experiencia.</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver respuesta modelo</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>(1) <strong>Menos tokens:</strong> recortar el prompt, usar RAG en vez de mandar documentos enteros. (2) <strong>Modelo más chico</strong> donde alcance — no todo necesita el más caro. (3) <strong>Cachear</strong> respuestas frecuentes y poner límites de uso. Primero medí dónde se va la plata; después optimizás con datos, no a ciegas.</p></div>
+          </div>
+        </div>
+
+        <!-- DESAFÍO INTEGRADOR -->
+        <div class="level" style="--lvl:var(--teal)">
+          <div class="level__head">
+            <span class="level__badge">Desafío final</span>
+            <div>
+              <h4 class="level__title">Integrador — juntá todo en un caso real</h4>
+              <p class="level__sub">Ningún ejercicio se resuelve con un solo tema. Acá se ve si de verdad integraste.</p>
+            </div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--a">Integrador</span><span class="chip chip--mod">Fases 0–1</span><span class="chip chip--all">● Para todos</span></div>
+              <p>Tenés que preparar, con ayuda de IA, un resumen confiable para la reunión de mañana a partir de notas desordenadas. Describí tu plan de punta a punta usando lo aprendido.</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver qué debería incluir</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>Una buena respuesta combina: <strong>prompt bien armado</strong> (rol + contexto + tarea + formato), <strong>descomposición</strong> (resumir → estructurar → revisar), <strong>gestión de contexto</strong> (no meter ruido), <strong>verificación</strong> (chequear nombres, fechas y números antes de mandarlo) y <strong>criterio</strong> (no incluir datos sensibles de terceros). Si nombraste esas piezas y en qué orden, integraste el plan.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--a">Integrador</span><span class="chip chip--mod">Fases 3–5</span><span class="chip chip--dev">◆ Para quien programa</span></div>
+              <p>Diseñá (en papel) un asistente que responda preguntas sobre la documentación de tu producto y que además pueda crear un ticket de soporte. ¿Qué piezas de las Fases 3 y 4 usás y por qué?</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver qué debería incluir</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>Debería incluir: <strong>API con roles</strong> (system define al asistente), <strong>RAG</strong> sobre la documentación (respuestas basadas en tus docs, no inventadas), <strong>tool use / MCP</strong> para <code>crear_ticket</code> (acción real en tu sistema) y <strong>criterio</strong> de costo (modelo justo, límite de tokens) y privacidad (qué datos del usuario se loguean). Bonus: verificación en las respuestas críticas. Si conectaste RAG + tool use + criterio, integraste la arquitectura.</p></div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__q">
+              <div class="ex__meta"><span class="chip chip--a">La prueba final</span><span class="chip chip--mod">Los 16 temas</span><span class="chip chip--all">● Para todos</span></div>
+              <p>Elegí uno de los 16 temas y explicáselo, sin ayuda de la IA y en 5 minutos, a alguien que no sabe nada. Si no podés, ahí está tu próximo repaso.</p>
+            </div>
+            <button class="ex__toggle"><span class="lbl-show">Ver por qué este es el más importante</span><span class="lbl-hide">Ocultar</span></button>
+            <div class="ex__a"><p>No hay respuesta modelo: es el ejercicio de recuperación definitivo. Enseñar te obliga a ordenar lo que sabés y expone los huecos que leyendo no ves. Si te trabaste en un tema, ese es exactamente el módulo al que tenés que volver. <strong>Enseñar lo que aprendiste es la prueba de que lo entendiste.</strong></p></div>
+          </div>
+        </div>
+      </section>
 
       <div class="empty" id="empty">
         <p>No hay módulos que coincidan con tu búsqueda.</p>
